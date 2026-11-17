@@ -169,6 +169,10 @@ def test_csv_export(client, boss):
     response = client.get(f"{API}/analytics/export/reports.csv", headers=boss)
     assert response.status_code == 200 and response.headers["content-type"].startswith("text/csv")
     assert client.get(f"{API}/analytics/kpis", headers=boss).json()["reports_total"] == 30
+    # A browser download link carries the token in the query string instead of a header.
+    token = boss["Authorization"].split()[1]
+    assert client.get(f"{API}/analytics/export/units.csv?token={token}").status_code == 200
+    assert client.get(f"{API}/analytics/export/units.csv?token=wrong").status_code == 401
 
 
 # ------------------------------------------------------------------ live feed

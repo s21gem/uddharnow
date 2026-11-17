@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends
 from fastapi.responses import FileResponse
 
-from api.deps import current_user, dispatcher, get_core
+from api.deps import current_user, dispatcher, get_core, optional_user
 from core.app import UddharApp
-from core.exceptions import RecordNotFoundError
+from core.exceptions import AuthenticationError, PermissionDeniedError, RecordNotFoundError
 from core.models import User
 from core.paths import BACKUP_DIR, EXPORT_DIR
 
@@ -21,7 +21,15 @@ def kpis(user: User = Depends(current_user), core: UddharApp = Depends(get_core)
 
 
 @router.get("/export/{table}.csv", summary="Download a table as CSV")
-def export_csv(table: str, user: User = Depends(dispatcher), core: UddharApp = Depends(get_core)):
+def export_csv(table: str, token: str | None = None, user: User | None = Depends(optional_user),
+               core: UddharApp = Depends(get_core)):
+    """Accepts the session token as ?token= too, so a browser link can download the file."""
+    if user is None and token:
+        user = core.auth.user_for_token(token)
+    if user is None:
+        raise AuthenticationError("Please log in")
+    if user.role != "DISPATCHER":
+        raise PermissionDeniedError("Dispatchers only")
     if table not in core.store.tables:
         raise RecordNotFoundError(f"No table named {table}")
     path = core.store.export_table_csv(table, EXPORT_DIR / f"{table}.csv")

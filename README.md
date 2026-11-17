@@ -74,6 +74,17 @@ cd app
 G:\SDKs\flutter\bin\flutter run -d chrome
 ```
 
+One app, three experiences chosen by the logged-in role:
+
+| Role | Screens |
+| --- | --- |
+| Guest / citizen | Live alert map with road status, report form (photo, category, urgency, road impact, pin), my reports with status timeline and follow-ups, safe route, road vote card |
+| Responder | Duty switch, mission card with photos and map, En route / On scene / Complete, reopen road, location sharing every 15 s |
+| Dispatcher | Command center (dark): KPI strip, live feed, map, incident drawer (verify, reject, merge, priority, nearest units, assign, recall, resolve, road override), Units, Roads, Analytics with CSV export |
+
+Set the server address in Settings (gear icon). For the defense, run the API on
+the laptop and enter its hotspot address, e.g. `http://192.168.0.105:8000`.
+
 ## Progress
 
 - [x] M0 repository, environment, folder layout, Flutter project
@@ -81,5 +92,5 @@ G:\SDKs\flutter\bin\flutter run -d chrome
 - [x] M2 managers, rule triage, event broker, NumPy analytics, console menu
 - [x] M3 Dhaka road graph and A* routing (road segments created from the graph)
 - [x] M4 FastAPI (44 paths), WebSocket live feed, photo upload with metadata stripping
-- [ ] M5 Flutter app screens
+- [x] M5 Flutter app screens for all roles (web checked in the browser; Android not yet built)
 - [ ] M6 deployment, report, demo

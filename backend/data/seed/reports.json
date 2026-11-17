@@ -1,0 +1,1340 @@
+[
+  {
+    "id": "REP-0001",
+    "reporter_id": null,
+    "device_id": "device-001",
+    "category": "ROADBLOCK",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Construction material blocking one lane near Uttara Sector 7; traffic very slow.",
+    "lat": 23.872846,
+    "lng": 90.400198,
+    "area": "Uttara Sector 7",
+    "photo_path": null,
+    "status": "REJECTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-14T04:49:39+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T04:59:26+00:00",
+        "actor": "USR-0001",
+        "action": "REJECTED",
+        "note": "duplicate or not an emergency"
+      }
+    ],
+    "created_at": "2026-11-14T04:49:39+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0002",
+    "reporter_id": "USR-0003",
+    "device_id": null,
+    "category": "OTHER",
+    "reported_urgency": "LOW",
+    "road_impact": "PARTIAL",
+    "description": "Open manhole on the main road near Karwan Bazar; dangerous at night.",
+    "lat": 23.751029,
+    "lng": 90.390089,
+    "area": "Karwan Bazar",
+    "photo_path": null,
+    "status": "SUBMITTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-11T13:43:12+00:00",
+        "actor": "USR-0003",
+        "action": "SUBMITTED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-11T13:43:12+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0003",
+    "reporter_id": null,
+    "device_id": "device-003",
+    "category": "ACCIDENT",
+    "reported_urgency": "HIGH",
+    "road_impact": "BLOCKED",
+    "description": "Motorbike accident near Badda flyover, rider is bleeding.",
+    "lat": 23.783362,
+    "lng": 90.429013,
+    "area": "Badda",
+    "photo_path": null,
+    "status": "SUBMITTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-10T20:29:53+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-10T20:29:53+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0004",
+    "reporter_id": null,
+    "device_id": "device-004",
+    "category": "ACCIDENT",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "PARTIAL",
+    "description": "Motorbike accident near New Market flyover, rider is bleeding.",
+    "lat": 23.73688,
+    "lng": 90.385046,
+    "area": "New Market",
+    "photo_path": null,
+    "status": "VERIFIED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0001",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-14T12:40:22+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T12:46:54+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T12:46:54+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      }
+    ],
+    "created_at": "2026-11-14T12:40:22+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0005",
+    "reporter_id": null,
+    "device_id": "device-005",
+    "category": "FLOOD",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Knee-deep waterlogging on the main road at Mirpur 10 after rain; rickshaws stuck.",
+    "lat": 23.804384,
+    "lng": 90.371446,
+    "area": "Mirpur 10",
+    "photo_path": null,
+    "status": "DISPATCHED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0002",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-16T17:23:33+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T17:34:52+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T17:34:52+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-16T17:40:36+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit R-01"
+      }
+    ],
+    "created_at": "2026-11-16T17:23:33+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0006",
+    "reporter_id": "USR-0004",
+    "device_id": null,
+    "category": "COLLAPSE",
+    "reported_urgency": "HIGH",
+    "road_impact": "PARTIAL",
+    "description": "Part of an old building wall collapsed near Badda; debris on the road.",
+    "lat": 23.782813,
+    "lng": 90.426916,
+    "area": "Badda",
+    "photo_path": null,
+    "status": "SUBMITTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-16T08:25:14+00:00",
+        "actor": "USR-0004",
+        "action": "SUBMITTED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-16T08:25:14+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0007",
+    "reporter_id": "USR-0003",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "PARTIAL",
+    "description": "Motorbike accident near Jatrabari flyover, rider is bleeding.",
+    "lat": 23.712449,
+    "lng": 90.435009,
+    "area": "Jatrabari",
+    "photo_path": null,
+    "status": "DISPATCHED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0003",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-13T04:05:26+00:00",
+        "actor": "USR-0003",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-13T04:16:13+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-13T04:16:13+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-13T04:25:26+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit A-01"
+      }
+    ],
+    "created_at": "2026-11-13T04:05:26+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0008",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "FLOOD",
+    "reported_urgency": "LOW",
+    "road_impact": "BLOCKED",
+    "description": "Knee-deep waterlogging on the main road at Motijheel after rain; rickshaws stuck.",
+    "lat": 23.734779,
+    "lng": 90.416563,
+    "area": "Motijheel",
+    "photo_path": null,
+    "status": "SUBMITTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-13T03:29:53+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-13T03:29:53+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0009",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "HIGH",
+    "road_impact": "BLOCKED",
+    "description": "Bus and CNG collision at the Tejgaon junction; two people injured on the road.",
+    "lat": 23.766217,
+    "lng": 90.396891,
+    "area": "Tejgaon",
+    "photo_path": null,
+    "status": "SUBMITTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-11T09:23:49+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-11T09:23:49+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0010",
+    "reporter_id": null,
+    "device_id": "device-010",
+    "category": "MEDICAL",
+    "reported_urgency": "CRITICAL",
+    "road_impact": "NONE",
+    "description": "Elderly man collapsed on the footpath near New Market, not responding.",
+    "lat": 23.732274,
+    "lng": 90.381144,
+    "area": "New Market",
+    "photo_path": null,
+    "status": "SUBMITTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-14T15:38:58+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-14T15:38:58+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0011",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "PARTIAL",
+    "description": "Bus and CNG collision at the Gulshan 1 junction; two people injured on the road.",
+    "lat": 23.783893,
+    "lng": 90.419002,
+    "area": "Gulshan 1",
+    "photo_path": null,
+    "status": "DISPATCHED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0004",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-13T12:47:35+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-13T12:59:59+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-13T12:59:59+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-13T13:09:18+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit A-02"
+      }
+    ],
+    "created_at": "2026-11-13T12:47:35+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0012",
+    "reporter_id": null,
+    "device_id": "device-012",
+    "category": "FLOOD",
+    "reported_urgency": "LOW",
+    "road_impact": "BLOCKED",
+    "description": "Knee-deep waterlogging on the main road at Uttara Sector 7 after rain; rickshaws stuck.",
+    "lat": 23.872012,
+    "lng": 90.395874,
+    "area": "Uttara Sector 7",
+    "photo_path": null,
+    "status": "REJECTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-15T15:33:37+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-15T15:47:17+00:00",
+        "actor": "USR-0001",
+        "action": "REJECTED",
+        "note": "duplicate or not an emergency"
+      }
+    ],
+    "created_at": "2026-11-15T15:33:37+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0013",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "FIRE",
+    "reported_urgency": "CRITICAL",
+    "road_impact": "PARTIAL",
+    "description": "Fire in a shop row near Mohakhali bazar, flames spreading to the next shop.",
+    "lat": 23.778851,
+    "lng": 90.408123,
+    "area": "Mohakhali",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 100.0,
+    "priority": "CRITICAL",
+    "incident_id": "INC-0005",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-16T14:46:19+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T14:57:30+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T14:57:30+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "CRITICAL (100.0)"
+      },
+      {
+        "at": "2026-11-16T15:03:06+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit F-01"
+      },
+      {
+        "at": "2026-11-16T17:50:12+00:00",
+        "actor": "USR-0005",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-16T14:46:19+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0014",
+    "reporter_id": "USR-0003",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Motorbike accident near Badda flyover, rider is bleeding.",
+    "lat": 23.781115,
+    "lng": 90.428691,
+    "area": "Badda",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0006",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-11T01:51:13+00:00",
+        "actor": "USR-0003",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T02:01:23+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T02:01:23+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-11T02:08:49+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit A-03"
+      },
+      {
+        "at": "2026-11-11T02:49:14+00:00",
+        "actor": "USR-0001",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-11T01:51:13+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0015",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Bus and CNG collision at the Motijheel junction; two people injured on the road.",
+    "lat": 23.734058,
+    "lng": 90.414853,
+    "area": "Motijheel",
+    "photo_path": null,
+    "status": "VERIFIED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0007",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-14T12:54:09+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T13:05:41+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T13:05:41+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      }
+    ],
+    "created_at": "2026-11-14T12:54:09+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0016",
+    "reporter_id": "USR-0003",
+    "device_id": null,
+    "category": "ROADBLOCK",
+    "reported_urgency": "LOW",
+    "road_impact": "BLOCKED",
+    "description": "Large tree fell across the road near Gulshan 1; both lanes blocked.",
+    "lat": 23.781647,
+    "lng": 90.414279,
+    "area": "Gulshan 1",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 10.0,
+    "priority": "LOW",
+    "incident_id": "INC-0008",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-16T04:17:16+00:00",
+        "actor": "USR-0003",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T04:23:33+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T04:23:33+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "LOW (10.0)"
+      },
+      {
+        "at": "2026-11-16T04:29:48+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit R-02"
+      },
+      {
+        "at": "2026-11-16T07:10:01+00:00",
+        "actor": "USR-0001",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-16T04:17:16+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0017",
+    "reporter_id": null,
+    "device_id": "device-017",
+    "category": "FLOOD",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "PARTIAL",
+    "description": "Water entering ground-floor houses near Gulshan 1, elderly residents need help.",
+    "lat": 23.779479,
+    "lng": 90.4146,
+    "area": "Gulshan 1",
+    "photo_path": null,
+    "status": "VERIFIED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0009",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-13T11:35:49+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-13T11:42:44+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-13T11:42:44+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      }
+    ],
+    "created_at": "2026-11-13T11:35:49+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0018",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "LOW",
+    "road_impact": "PARTIAL",
+    "description": "Bus and CNG collision at the Dhanmondi 27 junction; two people injured on the road.",
+    "lat": 23.756296,
+    "lng": 90.374177,
+    "area": "Dhanmondi 27",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 10.0,
+    "priority": "LOW",
+    "incident_id": "INC-0010",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-11T22:00:13+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T22:14:40+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T22:14:40+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "LOW (10.0)"
+      },
+      {
+        "at": "2026-11-11T22:23:42+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit A-03"
+      },
+      {
+        "at": "2026-11-12T00:30:33+00:00",
+        "actor": "USR-0001",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-11T22:00:13+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0019",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Bus and CNG collision at the Banani junction; two people injured on the road.",
+    "lat": 23.796097,
+    "lng": 90.409089,
+    "area": "Banani",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0011",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-11T06:39:06+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T06:48:51+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T06:48:51+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-11T06:55:26+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit A-03"
+      },
+      {
+        "at": "2026-11-11T08:46:11+00:00",
+        "actor": "USR-0001",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-11T06:39:06+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0020",
+    "reporter_id": "USR-0004",
+    "device_id": null,
+    "category": "FIRE",
+    "reported_urgency": "CRITICAL",
+    "road_impact": "NONE",
+    "description": "Fire in a shop row near Jatrabari bazar, flames spreading to the next shop.",
+    "lat": 23.708822,
+    "lng": 90.436706,
+    "area": "Jatrabari",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 100.0,
+    "priority": "CRITICAL",
+    "incident_id": "INC-0012",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-15T02:48:10+00:00",
+        "actor": "USR-0004",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-15T02:52:23+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-15T02:52:23+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "CRITICAL (100.0)"
+      },
+      {
+        "at": "2026-11-15T02:56:30+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit F-01"
+      },
+      {
+        "at": "2026-11-15T05:49:44+00:00",
+        "actor": "USR-0005",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-15T02:48:10+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0021",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "FIRE",
+    "reported_urgency": "CRITICAL",
+    "road_impact": "PARTIAL",
+    "description": "Fire in a shop row near New Market bazar, flames spreading to the next shop.",
+    "lat": 23.730141,
+    "lng": 90.383667,
+    "area": "New Market",
+    "photo_path": null,
+    "status": "VERIFIED",
+    "priority_score": 100.0,
+    "priority": "CRITICAL",
+    "incident_id": "INC-0013",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-15T14:47:21+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-15T14:57:24+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-15T14:57:24+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "CRITICAL (100.0)"
+      }
+    ],
+    "created_at": "2026-11-15T14:47:21+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0022",
+    "reporter_id": null,
+    "device_id": "device-022",
+    "category": "FIRE",
+    "reported_urgency": "HIGH",
+    "road_impact": "NONE",
+    "description": "Fire in a shop row near Tejgaon bazar, flames spreading to the next shop.",
+    "lat": 23.762468,
+    "lng": 90.394381,
+    "area": "Tejgaon",
+    "photo_path": null,
+    "status": "SUBMITTED",
+    "priority_score": null,
+    "priority": null,
+    "incident_id": null,
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-10T10:33:49+00:00",
+        "actor": "guest",
+        "action": "SUBMITTED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-10T10:33:49+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0023",
+    "reporter_id": "USR-0004",
+    "device_id": null,
+    "category": "FIRE",
+    "reported_urgency": "HIGH",
+    "road_impact": "NONE",
+    "description": "Fire in a shop row near Motijheel bazar, flames spreading to the next shop.",
+    "lat": 23.729572,
+    "lng": 90.414491,
+    "area": "Motijheel",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 70.0,
+    "priority": "HIGH",
+    "incident_id": "INC-0014",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-14T19:13:07+00:00",
+        "actor": "USR-0004",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T19:27:13+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T19:27:13+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "HIGH (70.0)"
+      },
+      {
+        "at": "2026-11-14T19:31:45+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit F-01"
+      },
+      {
+        "at": "2026-11-14T20:34:06+00:00",
+        "actor": "USR-0005",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-14T19:13:07+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0024",
+    "reporter_id": "USR-0004",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Motorbike accident near New Market flyover, rider is bleeding.",
+    "lat": 23.736019,
+    "lng": 90.38604,
+    "area": "New Market",
+    "photo_path": null,
+    "status": "DISPATCHED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0015",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-16T00:41:54+00:00",
+        "actor": "USR-0004",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T00:45:36+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T00:45:36+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-16T00:53:19+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit A-03"
+      }
+    ],
+    "created_at": "2026-11-16T00:41:54+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0025",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "ROADBLOCK",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Construction material blocking one lane near Farmgate; traffic very slow.",
+    "lat": 23.759104,
+    "lng": 90.388188,
+    "area": "Farmgate",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0016",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-16T16:59:30+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T17:09:31+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T17:09:31+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-16T17:11:41+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit R-02"
+      },
+      {
+        "at": "2026-11-16T20:05:12+00:00",
+        "actor": "USR-0001",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-16T16:59:30+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0026",
+    "reporter_id": "USR-0002",
+    "device_id": null,
+    "category": "FLOOD",
+    "reported_urgency": "LOW",
+    "road_impact": "BLOCKED",
+    "description": "Knee-deep waterlogging on the main road at Mirpur 10 after rain; rickshaws stuck.",
+    "lat": 23.808493,
+    "lng": 90.365916,
+    "area": "Mirpur 10",
+    "photo_path": null,
+    "status": "DISPATCHED",
+    "priority_score": 10.0,
+    "priority": "LOW",
+    "incident_id": "INC-0017",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-14T07:59:13+00:00",
+        "actor": "USR-0002",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T08:09:23+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T08:09:23+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "LOW (10.0)"
+      },
+      {
+        "at": "2026-11-14T08:19:10+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit R-02"
+      }
+    ],
+    "created_at": "2026-11-14T07:59:13+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0027",
+    "reporter_id": "USR-0003",
+    "device_id": null,
+    "category": "FLOOD",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "PARTIAL",
+    "description": "Uttara Sector 7 road e hatu pani, gari choltese na.",
+    "lat": 23.873361,
+    "lng": 90.397365,
+    "area": "Uttara Sector 7",
+    "photo_path": null,
+    "status": "RESOLVED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0018",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-12T16:31:47+00:00",
+        "actor": "USR-0003",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-12T16:44:05+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-12T16:44:05+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-12T16:47:33+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "unit V-01"
+      },
+      {
+        "at": "2026-11-12T17:21:49+00:00",
+        "actor": "USR-0001",
+        "action": "RESOLVED",
+        "note": ""
+      }
+    ],
+    "created_at": "2026-11-12T16:31:47+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0028",
+    "reporter_id": "USR-0003",
+    "device_id": null,
+    "category": "MEDICAL",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "NONE",
+    "description": "Elderly man collapsed on the footpath near Karwan Bazar, not responding.",
+    "lat": 23.752221,
+    "lng": 90.392759,
+    "area": "Karwan Bazar",
+    "photo_path": null,
+    "status": "VERIFIED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0019",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-11T18:50:08+00:00",
+        "actor": "USR-0003",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T18:56:27+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-11T18:56:27+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      }
+    ],
+    "created_at": "2026-11-11T18:50:08+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0029",
+    "reporter_id": "USR-0004",
+    "device_id": null,
+    "category": "ACCIDENT",
+    "reported_urgency": "HIGH",
+    "road_impact": "PARTIAL",
+    "description": "Bus and CNG collision at the New Market junction; two people injured on the road.",
+    "lat": 23.736857,
+    "lng": 90.384791,
+    "area": "New Market",
+    "photo_path": null,
+    "status": "VERIFIED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0001",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-14T12:48:01+00:00",
+        "actor": "USR-0004",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-14T12:52:01+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": "merged into INC-0001"
+      },
+      {
+        "at": "2026-11-14T12:52:01+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      }
+    ],
+    "created_at": "2026-11-14T12:48:01+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  },
+  {
+    "id": "REP-0030",
+    "reporter_id": "USR-0004",
+    "device_id": null,
+    "category": "FLOOD",
+    "reported_urgency": "MEDIUM",
+    "road_impact": "BLOCKED",
+    "description": "Water entering ground-floor houses near Mirpur 10, elderly residents need help.",
+    "lat": 23.804441,
+    "lng": 90.371608,
+    "area": "Mirpur 10",
+    "photo_path": null,
+    "status": "DISPATCHED",
+    "priority_score": 40.0,
+    "priority": "MEDIUM",
+    "incident_id": "INC-0002",
+    "duplicate_of_hint": null,
+    "history": [
+      {
+        "at": "2026-11-16T17:42:51+00:00",
+        "actor": "USR-0004",
+        "action": "SUBMITTED",
+        "note": ""
+      },
+      {
+        "at": "2026-11-16T17:46:51+00:00",
+        "actor": "USR-0001",
+        "action": "VERIFIED",
+        "note": "merged into INC-0002"
+      },
+      {
+        "at": "2026-11-16T17:46:51+00:00",
+        "actor": "USR-0001",
+        "action": "PRIORITY",
+        "note": "MEDIUM (40.0)"
+      },
+      {
+        "at": "2026-11-16T17:47:51+00:00",
+        "actor": "USR-0001",
+        "action": "DISPATCHED",
+        "note": "joined dispatched incident"
+      }
+    ],
+    "created_at": "2026-11-16T17:42:51+00:00",
+    "predicted_severity": null,
+    "triage_confidence": null,
+    "reason_tags": [],
+    "inference_ms": null
+  }
+]

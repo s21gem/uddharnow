@@ -1,0 +1,365 @@
+[
+  {
+    "id": "INC-0001",
+    "report_ids": [
+      "REP-0004",
+      "REP-0029"
+    ],
+    "category": "ACCIDENT",
+    "priority": "MEDIUM",
+    "status": "VERIFIED",
+    "centroid_lat": 23.736868,
+    "centroid_lng": 90.384918,
+    "assigned_unit_id": null,
+    "road_segment_ids": [],
+    "verified_at": "2026-11-14T12:46:54+00:00",
+    "dispatched_at": null,
+    "resolved_at": null,
+    "created_at": "2026-11-14T12:40:22+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0002",
+    "report_ids": [
+      "REP-0005",
+      "REP-0030"
+    ],
+    "category": "FLOOD",
+    "priority": "MEDIUM",
+    "status": "DISPATCHED",
+    "centroid_lat": 23.804412,
+    "centroid_lng": 90.371527,
+    "assigned_unit_id": "UNT-0009",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-16T17:34:52+00:00",
+    "dispatched_at": "2026-11-16T17:40:36+00:00",
+    "resolved_at": null,
+    "created_at": "2026-11-16T17:23:33+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0003",
+    "report_ids": [
+      "REP-0007"
+    ],
+    "category": "ACCIDENT",
+    "priority": "MEDIUM",
+    "status": "DISPATCHED",
+    "centroid_lat": 23.712449,
+    "centroid_lng": 90.435009,
+    "assigned_unit_id": "UNT-0005",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-13T04:16:13+00:00",
+    "dispatched_at": "2026-11-13T04:25:26+00:00",
+    "resolved_at": null,
+    "created_at": "2026-11-13T04:05:26+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0004",
+    "report_ids": [
+      "REP-0011"
+    ],
+    "category": "ACCIDENT",
+    "priority": "MEDIUM",
+    "status": "DISPATCHED",
+    "centroid_lat": 23.783893,
+    "centroid_lng": 90.419002,
+    "assigned_unit_id": "UNT-0006",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-13T12:59:59+00:00",
+    "dispatched_at": "2026-11-13T13:09:18+00:00",
+    "resolved_at": null,
+    "created_at": "2026-11-13T12:47:35+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0005",
+    "report_ids": [
+      "REP-0013"
+    ],
+    "category": "FIRE",
+    "priority": "CRITICAL",
+    "status": "RESOLVED",
+    "centroid_lat": 23.778851,
+    "centroid_lng": 90.408123,
+    "assigned_unit_id": "UNT-0001",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-16T14:57:30+00:00",
+    "dispatched_at": "2026-11-16T15:03:06+00:00",
+    "resolved_at": "2026-11-16T17:50:12+00:00",
+    "created_at": "2026-11-16T14:46:19+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0006",
+    "report_ids": [
+      "REP-0014"
+    ],
+    "category": "ACCIDENT",
+    "priority": "MEDIUM",
+    "status": "RESOLVED",
+    "centroid_lat": 23.781115,
+    "centroid_lng": 90.428691,
+    "assigned_unit_id": "UNT-0007",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-11T02:01:23+00:00",
+    "dispatched_at": "2026-11-11T02:08:49+00:00",
+    "resolved_at": "2026-11-11T02:49:14+00:00",
+    "created_at": "2026-11-11T01:51:13+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0007",
+    "report_ids": [
+      "REP-0015"
+    ],
+    "category": "ACCIDENT",
+    "priority": "MEDIUM",
+    "status": "VERIFIED",
+    "centroid_lat": 23.734058,
+    "centroid_lng": 90.414853,
+    "assigned_unit_id": null,
+    "road_segment_ids": [],
+    "verified_at": "2026-11-14T13:05:41+00:00",
+    "dispatched_at": null,
+    "resolved_at": null,
+    "created_at": "2026-11-14T12:54:09+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0008",
+    "report_ids": [
+      "REP-0016"
+    ],
+    "category": "ROADBLOCK",
+    "priority": "LOW",
+    "status": "RESOLVED",
+    "centroid_lat": 23.781647,
+    "centroid_lng": 90.414279,
+    "assigned_unit_id": "UNT-0010",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-16T04:23:33+00:00",
+    "dispatched_at": "2026-11-16T04:29:48+00:00",
+    "resolved_at": "2026-11-16T07:10:01+00:00",
+    "created_at": "2026-11-16T04:17:16+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0009",
+    "report_ids": [
+      "REP-0017"
+    ],
+    "category": "FLOOD",
+    "priority": "MEDIUM",
+    "status": "VERIFIED",
+    "centroid_lat": 23.779479,
+    "centroid_lng": 90.4146,
+    "assigned_unit_id": null,
+    "road_segment_ids": [],
+    "verified_at": "2026-11-13T11:42:44+00:00",
+    "dispatched_at": null,
+    "resolved_at": null,
+    "created_at": "2026-11-13T11:35:49+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0010",
+    "report_ids": [
+      "REP-0018"
+    ],
+    "category": "ACCIDENT",
+    "priority": "LOW",
+    "status": "RESOLVED",
+    "centroid_lat": 23.756296,
+    "centroid_lng": 90.374177,
+    "assigned_unit_id": "UNT-0007",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-11T22:14:40+00:00",
+    "dispatched_at": "2026-11-11T22:23:42+00:00",
+    "resolved_at": "2026-11-12T00:30:33+00:00",
+    "created_at": "2026-11-11T22:00:13+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0011",
+    "report_ids": [
+      "REP-0019"
+    ],
+    "category": "ACCIDENT",
+    "priority": "MEDIUM",
+    "status": "RESOLVED",
+    "centroid_lat": 23.796097,
+    "centroid_lng": 90.409089,
+    "assigned_unit_id": "UNT-0007",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-11T06:48:51+00:00",
+    "dispatched_at": "2026-11-11T06:55:26+00:00",
+    "resolved_at": "2026-11-11T08:46:11+00:00",
+    "created_at": "2026-11-11T06:39:06+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0012",
+    "report_ids": [
+      "REP-0020"
+    ],
+    "category": "FIRE",
+    "priority": "CRITICAL",
+    "status": "RESOLVED",
+    "centroid_lat": 23.708822,
+    "centroid_lng": 90.436706,
+    "assigned_unit_id": "UNT-0001",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-15T02:52:23+00:00",
+    "dispatched_at": "2026-11-15T02:56:30+00:00",
+    "resolved_at": "2026-11-15T05:49:44+00:00",
+    "created_at": "2026-11-15T02:48:10+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0013",
+    "report_ids": [
+      "REP-0021"
+    ],
+    "category": "FIRE",
+    "priority": "CRITICAL",
+    "status": "VERIFIED",
+    "centroid_lat": 23.730141,
+    "centroid_lng": 90.383667,
+    "assigned_unit_id": null,
+    "road_segment_ids": [],
+    "verified_at": "2026-11-15T14:57:24+00:00",
+    "dispatched_at": null,
+    "resolved_at": null,
+    "created_at": "2026-11-15T14:47:21+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0014",
+    "report_ids": [
+      "REP-0023"
+    ],
+    "category": "FIRE",
+    "priority": "HIGH",
+    "status": "RESOLVED",
+    "centroid_lat": 23.729572,
+    "centroid_lng": 90.414491,
+    "assigned_unit_id": "UNT-0001",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-14T19:27:13+00:00",
+    "dispatched_at": "2026-11-14T19:31:45+00:00",
+    "resolved_at": "2026-11-14T20:34:06+00:00",
+    "created_at": "2026-11-14T19:13:07+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0015",
+    "report_ids": [
+      "REP-0024"
+    ],
+    "category": "ACCIDENT",
+    "priority": "MEDIUM",
+    "status": "DISPATCHED",
+    "centroid_lat": 23.736019,
+    "centroid_lng": 90.38604,
+    "assigned_unit_id": "UNT-0007",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-16T00:45:36+00:00",
+    "dispatched_at": "2026-11-16T00:53:19+00:00",
+    "resolved_at": null,
+    "created_at": "2026-11-16T00:41:54+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0016",
+    "report_ids": [
+      "REP-0025"
+    ],
+    "category": "ROADBLOCK",
+    "priority": "MEDIUM",
+    "status": "RESOLVED",
+    "centroid_lat": 23.759104,
+    "centroid_lng": 90.388188,
+    "assigned_unit_id": "UNT-0010",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-16T17:09:31+00:00",
+    "dispatched_at": "2026-11-16T17:11:41+00:00",
+    "resolved_at": "2026-11-16T20:05:12+00:00",
+    "created_at": "2026-11-16T16:59:30+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0017",
+    "report_ids": [
+      "REP-0026"
+    ],
+    "category": "FLOOD",
+    "priority": "LOW",
+    "status": "DISPATCHED",
+    "centroid_lat": 23.808493,
+    "centroid_lng": 90.365916,
+    "assigned_unit_id": "UNT-0010",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-14T08:09:23+00:00",
+    "dispatched_at": "2026-11-14T08:19:10+00:00",
+    "resolved_at": null,
+    "created_at": "2026-11-14T07:59:13+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0018",
+    "report_ids": [
+      "REP-0027"
+    ],
+    "category": "FLOOD",
+    "priority": "MEDIUM",
+    "status": "RESOLVED",
+    "centroid_lat": 23.873361,
+    "centroid_lng": 90.397365,
+    "assigned_unit_id": "UNT-0011",
+    "road_segment_ids": [],
+    "verified_at": "2026-11-12T16:44:05+00:00",
+    "dispatched_at": "2026-11-12T16:47:33+00:00",
+    "resolved_at": "2026-11-12T17:21:49+00:00",
+    "created_at": "2026-11-12T16:31:47+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  },
+  {
+    "id": "INC-0019",
+    "report_ids": [
+      "REP-0028"
+    ],
+    "category": "MEDICAL",
+    "priority": "MEDIUM",
+    "status": "VERIFIED",
+    "centroid_lat": 23.752221,
+    "centroid_lng": 90.392759,
+    "assigned_unit_id": null,
+    "road_segment_ids": [],
+    "verified_at": "2026-11-11T18:56:27+00:00",
+    "dispatched_at": null,
+    "resolved_at": null,
+    "created_at": "2026-11-11T18:50:08+00:00",
+    "cluster_confidence": null,
+    "cluster_radius_m": null
+  }
+]

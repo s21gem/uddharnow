@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-tools/
+.pytest_cache/
+
+# Local runtime data (rebuilt from data/seed/ on first run)
+backend/data/uddharnow.db*
+backend/data/backups/
+backend/data/exports/
+backend/data/uploads/
+backend/data/graph/
+backend/data/metrics.csv
+
+# Secrets
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# osmnx download cache and JSON .bak copies
+backend/cache/
+*.json.bak

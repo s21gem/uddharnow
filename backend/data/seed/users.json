@@ -1,0 +1,74 @@
+[
+  {
+    "id": "USR-0001",
+    "name": "Nusrat Jahan",
+    "contact": "01711000001",
+    "role": "DISPATCHER",
+    "password_hash": "pbkdf2_sha256$200000$06c966d81771da2140b983522810e78e17e89dba43858ffbd6eb3cf5fca92e9b",
+    "salt": "c782b0284a6de0e39002ab828cc5bb47",
+    "language": "en",
+    "failed_logins": 0,
+    "locked_until": null,
+    "created_at": "2026-10-11T00:00:00+00:00"
+  },
+  {
+    "id": "USR-0002",
+    "name": "Rahim Uddin",
+    "contact": "01811000002",
+    "role": "CITIZEN",
+    "password_hash": "pbkdf2_sha256$200000$1f114771f2da5fba85844da9f1abf624d4e16ae4f84cc2806db8e2e4f157819a",
+    "salt": "404b7eef20fe4dda6d4ba6841fe8a235",
+    "language": "en",
+    "failed_logins": 0,
+    "locked_until": null,
+    "created_at": "2026-10-11T00:00:00+00:00"
+  },
+  {
+    "id": "USR-0003",
+    "name": "Farhana Akter",
+    "contact": "farhana@example.com",
+    "role": "CITIZEN",
+    "password_hash": "pbkdf2_sha256$200000$8c2b584f01fe74c9c468554f3e9d8b931bea67840ab88389c9cfb785c46d544e",
+    "salt": "1e74e097ade628cde84e98aee0412402",
+    "language": "en",
+    "failed_logins": 0,
+    "locked_until": null,
+    "created_at": "2026-10-11T00:00:00+00:00"
+  },
+  {
+    "id": "USR-0004",
+    "name": "Tanvir Hasan",
+    "contact": "01911000004",
+    "role": "CITIZEN",
+    "password_hash": "pbkdf2_sha256$200000$f1dd3aafbe5ecc3804cd8ebf27ffe6647ced6d90d2ff1f2ce8edc868399b48cf",
+    "salt": "ed57efdcae5fed530479da66d1edbabb",
+    "language": "en",
+    "failed_logins": 0,
+    "locked_until": null,
+    "created_at": "2026-10-11T00:00:00+00:00"
+  },
+  {
+    "id": "USR-0005",
+    "name": "Karim Mollah",
+    "contact": "01611000005",
+    "role": "RESPONDER",
+    "password_hash": "pbkdf2_sha256$200000$83d3d4815c05317df1ba6faf455813fe94a6ec0ae48fd876bccdf4fa14f9586f",
+    "salt": "839d07b251dbfa84c4f19bd99700f348",
+    "language": "en",
+    "failed_logins": 0,
+    "locked_until": null,
+    "created_at": "2026-10-11T00:00:00+00:00"
+  },
+  {
+    "id": "USR-0006",
+    "name": "Sumi Begum",
+    "contact": "01511000006",
+    "role": "RESPONDER",
+    "password_hash": "pbkdf2_sha256$200000$0491057aee945e227c2b235dad750704f8ea4c557547e15c6c788bec8251cf1f",
+    "salt": "79f8cb53b49bd6e86636e8cd3b4f7668",
+    "language": "en",
+    "failed_logins": 0,
+    "locked_until": null,
+    "created_at": "2026-10-11T00:00:00+00:00"
+  }
+]

@@ -1,0 +1,3 @@
+# Offline tools only (never imported by core/ or api/).
+# tools/extract_dhaka_graph.py downloads the Dhaka road graph once.
+osmnx>=1.9

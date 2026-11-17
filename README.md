@@ -93,4 +93,25 @@ the laptop and enter its hotspot address, e.g. `http://192.168.0.105:8000`.
 - [x] M3 Dhaka road graph and A* routing (road segments created from the graph)
 - [x] M4 FastAPI (44 paths), WebSocket live feed, photo upload with metadata stripping
 - [x] M5 Flutter app screens for all roles (web checked in the browser; Android not yet built)
-- [ ] M6 deployment, report, demo
+- [x] M6 replay simulator, Docker + Caddy deployment, report, demo script, viva guide
+  (Docker stack written but not yet run: Docker Desktop's engine did not start on this machine)
+
+## Documents
+
+| File | For |
+| --- | --- |
+| `docs/Midterm_Report.md` | Submission report in the brief's 10-section format |
+| `docs/Demo_Script.md` | Defense demo, step by step, with fallbacks |
+| `docs/Viva_Guide.md` | Where each concept lives, likely questions, practice changes |
+| `docs/Deployment.md` | Laptop, Docker and VPS setup, Android build, troubleshooting |
+| `docs/screenshots/` | Screens and a console transcript for the report |
+
+## Demo replay
+
+```bash
+cd backend
+.venv\Scripts\python -m simulator.replay --speed 20
+```
+
+Plays `data/scenarios/dhaka_monsoon_evening.json` (16 fictional reports over 17
+minutes of scenario time) into the running server.

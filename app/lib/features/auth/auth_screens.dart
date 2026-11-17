@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/providers.dart';
+import '../../core/router.dart' show homeFor;
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 
@@ -133,11 +134,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(
+        title: const Text('Settings'),
+        // Opened from a link there is nothing to go back to: offer the home screen.
+        leading: context.canPop()
+            ? null
+            : IconButton(icon: const Icon(Icons.home), onPressed: () => context.go(homeFor(session?.user.role ?? ''))),
+      ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const Text('Server address', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 4),
-        const Text('For the defense demo, use the laptop\'s address on its hotspot, e.g. http://192.168.0.105:8000'),
+        const Text('For the defense demo, use the laptop\'s address on its hotspot. '
+            'With Windows Mobile hotspot this is usually http://192.168.137.1:8000'),
         const SizedBox(height: 8),
         TextField(controller: _url, decoration: const InputDecoration(labelText: 'http://host:8000')),
         const SizedBox(height: 8),
@@ -151,7 +159,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             subtitle: Text('${session.user.role} - ${session.user.contact}'),
           ),
           OutlinedButton.icon(
-            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+            onPressed: () async {
+              await ref.read(sessionProvider.notifier).signOut();
+              if (context.mounted) context.go('/login');
+            },
             icon: const Icon(Icons.logout),
             label: const Text('Log out'),
           ),

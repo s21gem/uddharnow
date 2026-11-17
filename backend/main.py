@@ -2,6 +2,7 @@
 
     python main.py            console menu (all roles)
     python main.py --api      start the API server and live feed
+    python main.py --backup   write a JSON backup and keep the last 7
 """
 
 import logging
@@ -17,6 +18,17 @@ from core.exceptions import UddharError  # noqa: E402
 
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
+    if "--backup" in argv:                 # used by the nightly job on the VPS
+        from core.paths import BACKUP_DIR, DB_PATH
+        from storage import Store
+        with Store(DB_PATH) as store:
+            path = store.backup(BACKUP_DIR)
+        keep = 7
+        old = sorted(BACKUP_DIR.glob("backup-*.json"))[:-keep]
+        for stale in old:
+            stale.unlink()
+        print(f"Backup written to {path}; removed {len(old)} older than the last {keep}.")
+        return 0
     if "--api" in argv:
         import uvicorn
         from api.settings import Settings

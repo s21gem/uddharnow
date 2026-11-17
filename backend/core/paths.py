@@ -1,13 +1,18 @@
-"""Where UddharNow keeps its files. Set UDDHARNOW_DATA_DIR to use another folder."""
+"""Where UddharNow keeps its files.
+
+UDDHARNOW_DATA_DIR moves the runtime data (database, backups, uploads,
+road graph) - in Docker this is a persistent volume. Seed files ship with
+the code and stay where they are unless UDDHARNOW_SEED_DIR says otherwise.
+"""
 
 import os
 from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = Path(os.environ.get("UDDHARNOW_DATA_DIR", BACKEND_DIR / "data"))
+SEED_DIR = Path(os.environ.get("UDDHARNOW_SEED_DIR", BACKEND_DIR / "data" / "seed"))
 
 DB_PATH = DATA_DIR / "uddharnow.db"
-SEED_DIR = DATA_DIR / "seed"
 BACKUP_DIR = DATA_DIR / "backups"
 EXPORT_DIR = DATA_DIR / "exports"
 GRAPH_DIR = DATA_DIR / "graph"

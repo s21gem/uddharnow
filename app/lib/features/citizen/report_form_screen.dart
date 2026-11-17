@@ -160,6 +160,7 @@ class _ReportFormScreenState extends ConsumerState<ReportFormScreen> {
           _section(
             'How urgent?',
             SegmentedButton<String>(
+              showSelectedIcon: false,
               segments: [for (final u in meta.urgencyLevels) ButtonSegment(value: u, label: Text(label(u)))],
               selected: {_urgency},
               onSelectionChanged: (s) => setState(() => _urgency = s.first),
@@ -168,8 +169,9 @@ class _ReportFormScreenState extends ConsumerState<ReportFormScreen> {
           _section(
             'Effect on the road',
             SegmentedButton<String>(
+              showSelectedIcon: false,
               segments: const [
-                ButtonSegment(value: 'NONE', label: Text('Road clear'), icon: Icon(Icons.check)),
+                ButtonSegment(value: 'NONE', label: Text('Road clear'), icon: Icon(Icons.directions_car)),
                 ButtonSegment(value: 'PARTIAL', label: Text('Partly blocked'), icon: Icon(Icons.warning_amber)),
                 ButtonSegment(value: 'BLOCKED', label: Text('Blocked'), icon: Icon(Icons.block)),
               ],

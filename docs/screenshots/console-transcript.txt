@@ -1,0 +1,41 @@
+UddharNow - Report Fast. Rescue Faster. Travel Safer.
+Type q at any prompt to cancel the current action.
+
+=== Guest ===
+Choose:    1. FIRE
+Category:   enter a number from 1 to 7
+Category:    1. LOW
+How urgent:    1. NONE
+Effect on the road: What is happening (10-500 characters):   description: must be at least 10 characters
+What is happening (10-500 characters):    1. Mirpur 10
+Location: Report REP-0031 sent. Priority CRITICAL (score 80.0).
+
+=== Guest ===
+Choose: Phone or email: Password: Error: Wrong contact or password
+
+=== Guest ===
+Choose: Phone or email: Password: Welcome, Nusrat Jahan.
+
+=== Nusrat Jahan (DISPATCHER) ===
+Choose: Report ID to verify: Verified. Incident INC-0020 opened with priority CRITICAL.
+
+=== Nusrat Jahan (DISPATCHER) ===
+Choose: Incident ID:   No.  Unit  Type         Zone             Distance km
+  ---  ----  -----------  ---------------  -----------
+  1    F-02  FIRE_ENGINE  Tejgaon          1.49       
+  2    F-03  FIRE_ENGINE  Motijheel        3.16       
+  3    F-01  FIRE_ENGINE  Mirpur 10        6.58       
+  4    F-04  FIRE_ENGINE  Uttara Sector 7  13.60      
+Pick a number: Unit F-02 dispatched to INC-0020.
+
+=== Nusrat Jahan (DISPATCHER) ===
+Choose: Invalid choice, please enter a number from the menu.
+
+=== Nusrat Jahan (DISPATCHER) ===
+Choose: Report ID (e.g. REP-0001): Error: reports: no record with ID REP-9999
+
+=== Nusrat Jahan (DISPATCHER) ===
+Choose: Logged out.
+
+=== Guest ===
+Choose: 

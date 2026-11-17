@@ -191,6 +191,9 @@ class _MissionScreenState extends ConsumerState<MissionScreen> {
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(56),
             backgroundColor: current ? AppColors.high : null,
+            // The current step cannot be pressed again but must still stand out.
+            disabledBackgroundColor: current ? AppColors.high : null,
+            disabledForegroundColor: current ? Colors.white : null,
           ),
           onPressed: onPressed,
           child: Text(current ? '$text (now)' : text, style: const TextStyle(fontSize: 16)),

@@ -1,0 +1,47 @@
+# UddharNow stack: API + Caddy (web app, reverse proxy, HTTPS on the VPS).
+#
+# Laptop (defense):   docker compose -f deploy/docker-compose.yml up --build
+#                     -> open http://<laptop-ip> on any phone on the same hotspot
+# VPS (public demo):  set UDDHARNOW_DOMAIN in deploy/.env, then
+#                     docker compose -f deploy/docker-compose.yml up -d --build
+#
+# Before the first start:
+#   1. Build the web app:  cd app && flutter build web --release
+#   2. Put the road graph at backend/data/graph/dhaka_drive.json.gz
+#      (tools/extract_dhaka_graph.py), or the API runs without routing.
+
+name: uddharnow
+
+services:
+  api:
+    build: ../backend
+    restart: unless-stopped
+    environment:
+      UDDHARNOW_CORS_ORIGINS: '["*"]'
+    volumes:
+      - uddhar-data:/data
+      - ../backend/data/graph:/data/graph:ro
+    expose:
+      - "8000"
+
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      # ":80" = plain http on any address (laptop). On the VPS set a domain, e.g. uddharnow.example.com,
+      # and Caddy fetches an HTTPS certificate automatically.
+      UDDHARNOW_DOMAIN: ${UDDHARNOW_DOMAIN:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../app/build/web:/srv:ro
+      - caddy-data:/data
+
+volumes:
+  uddhar-data:
+  caddy-data:

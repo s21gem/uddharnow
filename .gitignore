@@ -25,3 +25,6 @@ Thumbs.db
 # osmnx download cache and JSON .bak copies
 backend/cache/
 *.json.bak
+
+# Deployment secrets
+deploy/.env

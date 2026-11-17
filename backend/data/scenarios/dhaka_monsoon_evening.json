@@ -1,0 +1,22 @@
+{
+  "name": "Dhaka monsoon evening",
+  "description": "Fictional 20-minute scenario: heavy rain floods main roads, a market fire is reported three times, and traffic accidents follow. Positions are approximate.",
+  "events": [
+    {"at_s": 0,    "category": "FLOOD",     "urgency": "MEDIUM",   "road_impact": "PARTIAL", "area": "Karwan Bazar",   "lat": 23.75090, "lng": 90.39350, "description": "Knee-deep water at Karwan Bazar signal, rickshaws cannot move"},
+    {"at_s": 60,   "category": "FLOOD",     "urgency": "HIGH",     "road_impact": "BLOCKED", "area": "Shantinagar",    "lat": 23.73990, "lng": 90.41430, "description": "Shantinagar road fully under water, cars stuck in the middle"},
+    {"at_s": 120,  "category": "FIRE",      "urgency": "CRITICAL", "road_impact": "PARTIAL", "area": "New Market",     "lat": 23.73330, "lng": 90.38470, "description": "Fire in New Market shop row, flames and heavy smoke, people trapped upstairs"},
+    {"at_s": 150,  "category": "FIRE",      "urgency": "HIGH",     "road_impact": "NONE",    "area": "New Market",     "lat": 23.73350, "lng": 90.38500, "description": "New Market e agun, onek dhoya, manush ber hote parche na"},
+    {"at_s": 180,  "category": "FIRE",      "urgency": "CRITICAL", "road_impact": "BLOCKED", "area": "New Market",     "lat": 23.73310, "lng": 90.38440, "description": "Fire spreading to the next building at New Market, fire service needed now"},
+    {"at_s": 240,  "category": "ACCIDENT",  "urgency": "HIGH",     "road_impact": "PARTIAL", "area": "Farmgate",       "lat": 23.75770, "lng": 90.38970, "description": "Bus skidded on wet road at Farmgate and hit a CNG, two people injured"},
+    {"at_s": 300,  "category": "FLOOD",     "urgency": "MEDIUM",   "road_impact": "PARTIAL", "area": "Mirpur 10",      "lat": 23.80690, "lng": 90.36870, "description": "Waterlogging under Mirpur 10 metro station, one lane open"},
+    {"at_s": 360,  "category": "MEDICAL",   "urgency": "HIGH",     "road_impact": "NONE",    "area": "Dhanmondi 27",   "lat": 23.75610, "lng": 90.37400, "description": "Elderly man collapsed in rain near Dhanmondi 27, not responding"},
+    {"at_s": 420,  "category": "ROADBLOCK", "urgency": "MEDIUM",   "road_impact": "BLOCKED", "area": "Gulshan 1",      "lat": 23.78060, "lng": 90.41630, "description": "Large tree fell across Gulshan Avenue near circle 1, both lanes blocked"},
+    {"at_s": 480,  "category": "ACCIDENT",  "urgency": "MEDIUM",   "road_impact": "PARTIAL", "area": "Mohakhali",      "lat": 23.77780, "lng": 90.40500, "description": "Motorbike crash at Mohakhali flyover ramp, rider injured, traffic slow"},
+    {"at_s": 540,  "category": "FLOOD",     "urgency": "HIGH",     "road_impact": "BLOCKED", "area": "Motijheel",      "lat": 23.73300, "lng": 90.41720, "description": "Motijheel commercial area flooded, water entering bank ground floors"},
+    {"at_s": 600,  "category": "COLLAPSE",  "urgency": "CRITICAL", "road_impact": "PARTIAL", "area": "Jatrabari",      "lat": 23.71040, "lng": 90.43490, "description": "Old building wall collapsed in rain at Jatrabari, debris on road, people may be trapped"},
+    {"at_s": 660,  "category": "FLOOD",     "urgency": "MEDIUM",   "road_impact": "PARTIAL", "area": "Karwan Bazar",   "lat": 23.75110, "lng": 90.39380, "description": "Water still rising near Karwan Bazar kitchen market"},
+    {"at_s": 780,  "category": "OTHER",     "urgency": "LOW",      "road_impact": "NONE",    "area": "Banani",         "lat": 23.79370, "lng": 90.40660, "description": "Open manhole hidden under water on Banani road 11, dangerous"},
+    {"at_s": 900,  "category": "ACCIDENT",  "urgency": "HIGH",     "road_impact": "BLOCKED", "area": "Tejgaon",        "lat": 23.76380, "lng": 90.39610, "description": "Truck overturned at Tejgaon link road, road blocked, driver injured"},
+    {"at_s": 1020, "category": "MEDICAL",   "urgency": "CRITICAL", "road_impact": "NONE",    "area": "Mohammadpur",    "lat": 23.76620, "lng": 90.35890, "description": "Pregnant woman needs urgent transport to hospital, road around house flooded"}
+  ]
+}

@@ -8,14 +8,9 @@ from core.events import EventBroker
 from core.exceptions import DuplicateIdError, InvalidTransitionError, RecordNotFoundError, ValidationError
 from core.managers.incident_manager import IncidentManager
 from core.models import Incident, Report, ResponseUnit, User
+from core.payloads import unit_event
 from core.validators import validate_choice
 from storage import Store
-
-
-def unit_event(unit: ResponseUnit) -> dict:
-    return {"id": unit.id, "unit_code": unit.unit_code, "status": unit.status,
-            "on_duty": unit.on_duty, "lat": unit.lat, "lng": unit.lng,
-            "current_incident_id": unit.current_incident_id}
 
 
 class UnitManager:

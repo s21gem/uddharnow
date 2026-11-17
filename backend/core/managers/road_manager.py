@@ -18,7 +18,8 @@ from core.decorators import require_role
 from core.events import EventBroker
 from core.exceptions import ValidationError
 from core.geo import cells_around, haversine_m
-from core.models import RoadSegment, RoadVote, User, parse_iso, utc_now
+from core.models import RoadSegment, RoadVote, User, parse_iso, to_iso, utc_now
+from core.payloads import segment_event
 from core.validators import validate_choice, validate_coords
 from storage import Store
 
@@ -26,11 +27,6 @@ from storage import Store
 # unsaved RoadSegment for the road at (lat, lng), or None. The road graph
 # provides this in milestone M3.
 SegmentFactory = Callable[[float, float], RoadSegment | None]
-
-
-def segment_event(segment: RoadSegment) -> dict:
-    return {"id": segment.id, "name": segment.name, "status": segment.effective_status,
-            "polyline": segment.polyline, "edge_ids": segment.edge_ids}
 
 
 def worse(a: str, b: str) -> str:
@@ -122,7 +118,7 @@ class RoadManager:
         for old in self.store.road_votes.find(segment_id=segment_id, user_id=actor.id):
             if parse_iso(old.created_at) > cooldown:
                 raise ValidationError("vote", f"you already voted on this road in the last {VOTE_COOLDOWN_MIN} minutes")
-        self.store.road_votes.add(RoadVote(segment_id, actor.id, choice, created_at=now.isoformat(timespec="seconds")))
+        self.store.road_votes.add(RoadVote(segment_id, actor.id, choice, created_at=to_iso(now)))
 
         decided = self.crowd_status(segment_id, now)
         if decided and decided != segment.status:

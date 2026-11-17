@@ -24,23 +24,10 @@ from core.exceptions import (
 )
 from core.geo import cells_around
 from core.models import Incident, Report, ResponseUnit, User, parse_iso, to_iso, utc_now
+from core.payloads import incident_event, report_event, unit_event
 from core.triage import BaseTriageEngine
 from core.validators import clean_text, parse_float, validate_choice, validate_coords
 from storage import Store
-
-
-def report_event(report: Report) -> dict:
-    """Small summary of a report for live updates."""
-    return {"id": report.id, "category": report.category, "status": report.status,
-            "priority": report.priority, "priority_score": report.priority_score,
-            "lat": report.lat, "lng": report.lng, "area": report.area,
-            "incident_id": report.incident_id, "reporter_id": report.reporter_id}
-
-
-def incident_event(incident: Incident) -> dict:
-    return {"id": incident.id, "category": incident.category, "status": incident.status,
-            "priority": incident.priority, "lat": incident.centroid_lat, "lng": incident.centroid_lng,
-            "report_ids": list(incident.report_ids), "assigned_unit_id": incident.assigned_unit_id}
 
 
 class IncidentManager:
@@ -120,6 +107,22 @@ class IncidentManager:
         results.sort(key=lambda r: r.created_at, reverse=True)
         return results
 
+    @require_role("CITIZEN", "DISPATCHER", "RESPONDER")
+    def add_followup(self, actor: User, report_id: str, note: str, photo_path: str | None = None,
+                     now: datetime | None = None) -> Report:
+        """The reporter adds a note (and optionally a photo) while the report is open."""
+        report = self.store.reports.get(report_id)
+        if report.reporter_id != actor.id:
+            raise PermissionDeniedError("You can only update your own reports")
+        if not report.is_open:
+            raise InvalidTransitionError(f"Report {report.id} is closed")
+        report.add_history("FOLLOW_UP", actor.id, clean_text(note, "note", 3, 300), now)
+        if photo_path:
+            report.history[-1]["photo"] = photo_path
+        self.store.reports.update(report)
+        self.broker.publish("report.updated", report_event(report))
+        return report
+
     def nearby_alerts(self, lat, lng, radius_km: float = 5, category: str | None = None,
                       ) -> list[tuple[Incident, float]]:
         """Verified, still-open incidents near a point (public, no login needed)."""
@@ -161,6 +164,16 @@ class IncidentManager:
         items = self.store.incidents.find(status=statuses)
         items.sort(key=lambda i: (-URGENCY_RANK[i.priority], i.created_at))
         return items
+
+    @require_role("DISPATCHER", "RESPONDER")
+    def get_incident(self, actor: User, incident_id: str) -> tuple[Incident, list[Report]]:
+        """An incident and its reports. Responders only see the one assigned to their unit."""
+        incident = self.store.incidents.get(incident_id)
+        if actor.role == "RESPONDER":
+            unit = self.store.units.get(incident.assigned_unit_id) if incident.assigned_unit_id else None
+            if unit is None or unit.user_id != actor.id:
+                raise PermissionDeniedError("You can only view your own mission")
+        return incident, self._reports_of(incident)
 
     def _reports_of(self, incident: Incident) -> list[Report]:
         return [self.store.reports.get(rid) for rid in incident.report_ids]
@@ -300,7 +313,7 @@ class IncidentManager:
             self.store.units.update(unit)
             self.store.incidents.update(incident)
         self.broker.publish("incident.updated", incident_event(incident))
-        self.broker.publish("unit.updated", {"id": unit.id, "status": unit.status, "lat": unit.lat, "lng": unit.lng})
+        self.broker.publish("unit.updated", unit_event(unit))
         self.broker.publish("mission.assigned", {"unit_id": unit.id, "user_id": unit.user_id,
                                                  "incident": incident_event(incident)})
         return incident
@@ -321,7 +334,7 @@ class IncidentManager:
             self.store.units.update(unit)
             self.store.incidents.update(incident)
         self.broker.publish("incident.updated", incident_event(incident))
-        self.broker.publish("unit.updated", {"id": unit.id, "status": unit.status, "lat": unit.lat, "lng": unit.lng})
+        self.broker.publish("unit.updated", unit_event(unit))
         return incident
 
     @require_role("DISPATCHER", "RESPONDER")
@@ -343,7 +356,7 @@ class IncidentManager:
             self.store.incidents.update(incident)
         self.broker.publish("incident.resolved", incident_event(incident))
         if unit is not None:
-            self.broker.publish("unit.updated", {"id": unit.id, "status": unit.status, "lat": unit.lat, "lng": unit.lng})
+            self.broker.publish("unit.updated", unit_event(unit))
         return incident
 
     # ==================================================================

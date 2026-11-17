@@ -27,6 +27,20 @@ py -3 -m venv .venv
 
 The first run builds `data/uddharnow.db` from `data/seed/*.json`.
 
+## Run the API (for the Flutter app)
+
+```bash
+cd backend
+.venv\Scripts\python main.py --api
+```
+
+- API docs: `http://localhost:8000/docs`
+- Live feed: `ws://<laptop IP>:8000/ws/feed?token=<session token>` (no token = public alerts only)
+- Phones on the same Wi-Fi or hotspot use the laptop's IP, e.g. `http://192.168.0.105:8000`.
+  Windows may ask to allow Python through the firewall the first time.
+- Settings come from `UDDHARNOW_*` environment variables or `backend/.env`
+  (`UDDHARNOW_PORT`, `UDDHARNOW_CORS_ORIGINS`, `UDDHARNOW_LOAD_GRAPH`).
+
 ## Tests
 
 ```bash
@@ -66,6 +80,6 @@ G:\SDKs\flutter\bin\flutter run -d chrome
 - [x] M1 models, validation, SQLite storage, JSON backup/restore, CSV export, seed data
 - [x] M2 managers, rule triage, event broker, NumPy analytics, console menu
 - [x] M3 Dhaka road graph and A* routing (road segments created from the graph)
-- [ ] M4 FastAPI and WebSocket feed
+- [x] M4 FastAPI (44 paths), WebSocket live feed, photo upload with metadata stripping
 - [ ] M5 Flutter app screens
 - [ ] M6 deployment, report, demo

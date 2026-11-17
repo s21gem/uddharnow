@@ -51,6 +51,14 @@ class AuthManager:
         self._sessions[token] = (user.id, now + timedelta(hours=SESSION_HOURS))
         return token, user
 
+    def list_users(self, actor: User, role: str | None = None) -> list[User]:
+        """Dispatchers can list accounts, e.g. responders to link to a unit."""
+        if actor.role != "DISPATCHER":
+            raise PermissionDeniedError("Only a dispatcher can list accounts")
+        if role:
+            return self.store.users.find(role=validate_choice(role, ROLES, "role"))
+        return self.store.users.all()
+
     def logout(self, token: str) -> None:
         self._sessions.pop(token, None)
 

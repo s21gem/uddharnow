@@ -1,7 +1,7 @@
 """UddharNow entry point.
 
     python main.py            console menu (all roles)
-    python main.py --api      start the API server (milestone M4)
+    python main.py --api      start the API server and live feed
 """
 
 import logging
@@ -18,8 +18,12 @@ from core.exceptions import UddharError  # noqa: E402
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
     if "--api" in argv:
-        print("The API arrives in milestone M4.")
-        return 1
+        import uvicorn
+        from api.settings import Settings
+        settings = Settings()
+        print(f"UddharNow API on http://{settings.host}:{settings.port}  (docs at /docs, live feed at /ws/feed)")
+        uvicorn.run("api.app:create_app", factory=True, host=settings.host, port=settings.port)
+        return 0
     try:
         app = UddharApp(load_graph=True)
     except UddharError as exc:

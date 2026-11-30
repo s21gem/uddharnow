@@ -54,7 +54,7 @@ def scenario_events(scenario: dict, speed: float = 1.0) -> Iterator[tuple[float,
         yield (gap / speed if speed > 0 else 0.0), number, event
 
 
-Sender = Callable[[int, dict], str]       # returns the new report ID
+Sender = Callable[[int, dict], str]  # returns the new report ID
 
 
 def api_sender(base_url: str) -> Sender:

@@ -18,7 +18,7 @@ from core.exceptions import UddharError  # noqa: E402
 
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
-    if "--backup" in argv:                 # used by the nightly job on the VPS
+    if "--backup" in argv:  # used by the nightly job on the VPS
         from core.paths import BACKUP_DIR, DB_PATH
         from storage import Store
         with Store(DB_PATH) as store:

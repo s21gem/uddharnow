@@ -1,10 +1,4 @@
-"""Entity classes for UddharNow.
-
-Every entity extends ``Entity``, which gives it an ID, a creation time and
-``to_dict`` / ``from_dict`` for storage. Each subclass lists its stored
-attributes in ``FIELDS`` and keeps its own rules (status changes, locking,
-assignment) in methods, so the rules travel with the data.
-"""
+"""Data classes. Each one extends Entity and lists its saved attributes in FIELDS."""
 
 import copy
 from datetime import datetime, timedelta, timezone
@@ -42,9 +36,6 @@ from core.validators import (
 )
 
 
-# ---------------------------------------------------------------------------
-# Time helpers (all times are stored as ISO 8601 text in UTC)
-# ---------------------------------------------------------------------------
 def utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -66,14 +57,10 @@ def priority_band(score: float) -> str:
     return "LOW"
 
 
-# ---------------------------------------------------------------------------
-# Base class
-# ---------------------------------------------------------------------------
 class Entity:
-    """Shared behaviour: identity, creation time, conversion to and from dict."""
 
-    PREFIX = "ENT"                 # ID prefix, e.g. REP for REP-0001
-    FIELDS: tuple[str, ...] = ()   # attributes saved to storage, in order
+    PREFIX = "ENT"  # ID prefix, e.g. REP for REP-0001
+    FIELDS: tuple[str, ...] = ()  # attributes saved to storage, in order
 
     def __init__(self, id: str = "", created_at: str | None = None):
         self.id = id
@@ -91,7 +78,7 @@ class Entity:
         known = {key: value for key, value in data.items() if key in cls.FIELDS}
         try:
             return cls(**known)
-        except TypeError as exc:   # a required attribute is missing
+        except TypeError as exc:  # a required attribute is missing
             raise ValidationError(cls.__name__, f"incomplete record ({exc})") from None
 
     def __eq__(self, other) -> bool:
@@ -101,9 +88,6 @@ class Entity:
         return f"{type(self).__name__}({self.id!r})"
 
 
-# ---------------------------------------------------------------------------
-# User
-# ---------------------------------------------------------------------------
 class User(Entity):
     PREFIX = "USR"
     FIELDS = ("id", "name", "contact", "role", "password_hash", "salt", "language",
@@ -156,15 +140,12 @@ class User(Entity):
         return f"{self.id} {self.name} ({self.role})"
 
 
-# ---------------------------------------------------------------------------
-# Report: one citizen's submission
-# ---------------------------------------------------------------------------
 class Report(Entity):
     PREFIX = "REP"
     FIELDS = ("id", "reporter_id", "device_id", "category", "reported_urgency", "road_impact",
               "description", "lat", "lng", "area", "photo_path", "status", "priority_score",
               "priority", "incident_id", "duplicate_of_hint", "history", "created_at",
-              # Final-term fields, empty until the models arrive
+              # filled by the final-term model
               "predicted_severity", "triage_confidence", "reason_tags", "inference_ms")
 
     def __init__(self, category: str, reported_urgency: str, description: str, lat, lng,
@@ -199,7 +180,6 @@ class Report(Entity):
         self.reason_tags = reason_tags if reason_tags is not None else []
         self.inference_ms = inference_ms
 
-    # -- derived values ---------------------------------------------------
     @property
     def location(self) -> tuple[float, float]:
         return (self.lat, self.lng)
@@ -212,7 +192,6 @@ class Report(Entity):
     def is_open(self) -> bool:
         return self.status in OPEN_STATUSES
 
-    # -- behaviour ---------------------------------------------------------
     def add_history(self, action: str, actor: str, note: str = "", now: datetime | None = None) -> None:
         self.history.append({"at": to_iso(now or utc_now()), "actor": actor, "action": action, "note": note})
 
@@ -235,9 +214,6 @@ class Report(Entity):
         return f"{self.id} {self.category} {self.status} @ {self.area or self.location}"
 
 
-# ---------------------------------------------------------------------------
-# Incident: one real event, made of one or more reports
-# ---------------------------------------------------------------------------
 class Incident(Entity):
     PREFIX = "INC"
     FIELDS = ("id", "report_ids", "category", "priority", "status", "centroid_lat",
@@ -295,7 +271,7 @@ class Incident(Entity):
         new_status = validate_choice(new_status, REPORT_STATUSES, "status")
         if new_status not in TRANSITIONS[self.status]:
             raise InvalidTransitionError(f"Incident {self.id} cannot go from {self.status} to {new_status}")
-        if self.status == "DISPATCHED" and new_status == "VERIFIED":   # recall
+        if self.status == "DISPATCHED" and new_status == "VERIFIED":  # recall
             self.assigned_unit_id = None
             self.dispatched_at = None
         self.status = new_status
@@ -307,9 +283,6 @@ class Incident(Entity):
         return f"{self.id} {self.category} {self.priority} {self.status} ({self.report_count} reports)"
 
 
-# ---------------------------------------------------------------------------
-# Response unit: fire engine, ambulance, rescue squad or volunteer team
-# ---------------------------------------------------------------------------
 class ResponseUnit(Entity):
     PREFIX = "UNT"
     FIELDS = ("id", "unit_code", "unit_type", "lat", "lng", "zone", "status", "on_duty",
@@ -376,9 +349,6 @@ class ResponseUnit(Entity):
         return f"{self.unit_code} {self.unit_type} {self.status}"
 
 
-# ---------------------------------------------------------------------------
-# Road segment: status overlay on a stretch of the road graph
-# ---------------------------------------------------------------------------
 class RoadSegment(Entity):
     PREFIX = "SEG"
     FIELDS = ("id", "name", "edge_ids", "polyline", "length_m", "status", "override_status",
@@ -446,9 +416,6 @@ class RoadSegment(Entity):
         return f"{self.id} {self.name} {self.effective_status}"
 
 
-# ---------------------------------------------------------------------------
-# Road vote: one citizen's answer to "can vehicles pass here?"
-# ---------------------------------------------------------------------------
 class RoadVote(Entity):
     PREFIX = "VOT"
     FIELDS = ("id", "segment_id", "user_id", "vote", "created_at")
@@ -461,3 +428,16 @@ class RoadVote(Entity):
 
     def __str__(self) -> str:
         return f"{self.user_id} says {self.segment_id} is {self.vote}"
+
+
+class Session(Entity):
+    PREFIX = "SES"
+    FIELDS = ("id", "user_id", "expires_at", "created_at")
+
+    def __init__(self, user_id: str, expires_at: str, id: str = "", created_at: str | None = None):
+        super().__init__(id, created_at)
+        self.user_id = clean_text(user_id, "user_id")
+        self.expires_at = expires_at
+
+    def is_expired(self, now: datetime | None = None) -> bool:
+        return (now or utc_now()) >= parse_iso(self.expires_at)

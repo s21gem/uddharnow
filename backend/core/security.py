@@ -1,9 +1,4 @@
-"""Password hashing and session tokens with the standard library only.
-
-A stored hash looks like ``pbkdf2_sha256$200000$<hex digest>``: the round
-count is kept with the hash, so it can be raised later without breaking
-existing accounts.
-"""
+"""Password hashing (PBKDF2) and session tokens, standard library only."""
 
 import hashlib
 import hmac
@@ -38,3 +33,8 @@ def verify_password(password: str, salt_hex: str, stored: str) -> bool:
 def new_token() -> str:
     """Random session token that is safe to put in a header."""
     return secrets.token_urlsafe(32)
+
+
+def token_id(token: str) -> str:
+    """The ID a session is stored under: a SHA-256 hash, so the database never holds usable tokens."""
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()

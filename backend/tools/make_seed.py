@@ -146,7 +146,7 @@ def build() -> dict[str, list]:
         area = RNG.choice(list(AREAS))
         lat, lng = jitter(*AREAS[area])
         created = START + timedelta(hours=RNG.uniform(0, 7 * 24))
-        reporter = RNG.choice(citizens + [None])          # None = guest report
+        reporter = RNG.choice(citizens + [None])  # None = guest report
         report = new_report(number, category, area, lat, lng, created, reporter)
         reports.append(report)
 
@@ -169,7 +169,7 @@ def build() -> dict[str, list]:
 
         unit = pick_unit(units, category)
         dispatched = verified + timedelta(minutes=RNG.uniform(2, 10))
-        if unit is None:                                   # no free unit: stays verified
+        if unit is None:  # no free unit: stays verified
             continue
         unit.assign(incident.id)
         incident.assigned_unit_id = unit.id

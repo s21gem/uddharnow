@@ -1,9 +1,5 @@
-"""Photo upload handling with Pillow.
-
-Every upload is opened, checked, resized and saved again as a new JPEG. That
-strips EXIF data (including the phone's GPS position) and anything hidden in
-the original file. The original file name is never used.
-"""
+"""Photo uploads. Every photo is saved again as a new JPEG, which also drops
+EXIF data such as the GPS position."""
 
 import io
 import uuid
@@ -26,11 +22,11 @@ def save_photo(raw: bytes, upload_dir: Path) -> str:
         raise ValidationError("photo", f"must be at most {PHOTO_MAX_BYTES // (1024 * 1024)} MB")
     try:
         with Image.open(io.BytesIO(raw)) as probe:
-            probe.verify()                          # detects truncated or fake image files
+            probe.verify()  # detects truncated or fake image files
         image = Image.open(io.BytesIO(raw))
         if image.format not in ALLOWED_FORMATS:
             raise ValidationError("photo", "must be a JPEG, PNG or WEBP image")
-        image = ImageOps.exif_transpose(image)      # keep the photo the right way up
+        image = ImageOps.exif_transpose(image)  # keep the photo the right way up
         image = image.convert("RGB")
         image.thumbnail((MAX_SIDE_PX, MAX_SIDE_PX))
     except (UnidentifiedImageError, OSError, SyntaxError):
@@ -38,5 +34,5 @@ def save_photo(raw: bytes, upload_dir: Path) -> str:
 
     upload_dir.mkdir(parents=True, exist_ok=True)
     name = f"{uuid.uuid4().hex}.jpg"
-    image.save(upload_dir / name, "JPEG", quality=82, optimize=True)   # no exif= argument: metadata dropped
+    image.save(upload_dir / name, "JPEG", quality=82, optimize=True)  # no exif= argument: metadata dropped
     return f"uploads/{name}"

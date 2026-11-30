@@ -1,9 +1,5 @@
-"""Safe JSON file reading and writing.
-
-Writes go to a temporary file first and are then renamed into place, so a
-crash never leaves half a file. The previous version is kept as ``.bak``.
-Reads survive a missing, empty or damaged file.
-"""
+"""JSON save and load. A save goes to a temp file that is then renamed, and the
+old file is kept as .bak."""
 
 import json
 import logging
@@ -52,19 +48,15 @@ def _read(path: Path):
 
 
 def load_json(path: str | Path, default=None):
-    """Read JSON, falling back to the .bak copy, then to ``default``.
-
-    - missing file           -> default
-    - empty or damaged file  -> .bak copy if it is readable, else default
-    A warning is logged whenever a fallback is used.
-    """
+    """Read JSON. A missing file gives `default`; a damaged one falls back to
+    the .bak copy (or `default`), with a warning."""
     path = Path(path)
     if not path.exists():
         log.info("%s not found; starting empty", path)
         return default
     try:
         return _read(path)
-    except (ValueError, OSError, UnicodeDecodeError) as exc:     # JSONDecodeError is a ValueError
+    except (ValueError, OSError, UnicodeDecodeError) as exc:  # JSONDecodeError is a ValueError
         log.warning("%s is unreadable (%s); trying backup", path, exc)
     bak = backup_path(path)
     if bak.exists():

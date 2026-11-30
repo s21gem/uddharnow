@@ -23,7 +23,7 @@ def test_replay_into_app_flags_duplicates(app):
     assert summary["failed"] == 0 and summary["sent"] == 16
     assert sum(pauses) == pytest.approx(1020 / 60)
     fires = app.store.reports.find(category="FIRE", status="SUBMITTED")
-    assert sum(1 for r in fires if r.duplicate_of_hint) == 2         # 2nd and 3rd New Market reports
+    assert sum(1 for r in fires if r.duplicate_of_hint) == 2  # 2nd and 3rd New Market reports
 
 
 def test_bad_scenario_rejected(tmp_path):

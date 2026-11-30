@@ -38,7 +38,7 @@ class MetricsLog:
                     writer.writerow(self.COLUMNS)
                 writer.writerow((datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
                                  stage, f"{milliseconds:.3f}", int(ok)))
-        except OSError as exc:                     # metrics must never break the app
+        except OSError as exc:  # metrics must never break the app
             log.warning("cannot write metrics: %s", exc)
 
 

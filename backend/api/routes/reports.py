@@ -34,11 +34,16 @@ def create_report(
 ):
     photo_path = _store_photo(photo)
     try:
+        if not area.strip():  # name the place for the reporter, e.g. "Mirpur Road, Dhanmondi"
+            try:
+                area = core.describe_location(float(lat), float(lng))[:120]
+            except UddharError:
+                area = ""
         report = core.incidents.submit_report(user, category, urgency, description, lat, lng,
                                               road_impact=road_impact, area=area, photo_path=photo_path,
                                               device_id=device_id or x_device_id)
     except UddharError:
-        _discard(photo_path)             # no orphan photos for rejected reports
+        _discard(photo_path)  # no orphan photos for rejected reports
         raise
     return report_out(report)
 

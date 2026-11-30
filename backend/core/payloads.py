@@ -1,8 +1,4 @@
-"""Small dictionaries sent with live events.
-
-They carry only what a screen needs to update itself, never passwords or
-reporter contact details.
-"""
+"""Small dicts sent with live events (no passwords or reporter contacts)."""
 
 from core.models import Incident, Report, ResponseUnit, RoadSegment
 

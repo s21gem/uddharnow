@@ -89,7 +89,7 @@ def test_password_hash_and_verify():
     salt, digest = security.hash_password("citizen123")
     assert security.verify_password("citizen123", salt, digest)
     assert not security.verify_password("wrong123", salt, digest)
-    assert security.hash_password("citizen123")[1] != digest     # new salt each time
+    assert security.hash_password("citizen123")[1] != digest  # new salt each time
 
 
 def test_haversine_known_distance():

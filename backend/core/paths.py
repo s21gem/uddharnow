@@ -1,9 +1,4 @@
-"""Where UddharNow keeps its files.
-
-UDDHARNOW_DATA_DIR moves the runtime data (database, backups, uploads,
-road graph) - in Docker this is a persistent volume. Seed files ship with
-the code and stay where they are unless UDDHARNOW_SEED_DIR says otherwise.
-"""
+"""File locations. UDDHARNOW_DATA_DIR moves the data folder (used in Docker)."""
 
 import os
 from pathlib import Path

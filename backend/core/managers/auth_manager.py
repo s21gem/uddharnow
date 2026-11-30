@@ -4,8 +4,9 @@ from datetime import datetime, timedelta
 
 from core.constants import SESSION_HOURS
 from core.exceptions import AuthenticationError, DuplicateIdError, PermissionDeniedError
-from core.models import User, utc_now
-from core.security import new_token
+from core.exceptions import RecordNotFoundError
+from core.models import Session, User, to_iso, utc_now
+from core.security import new_token, token_id
 from core.validators import validate_choice, validate_contact
 from core.constants import ROLES
 from storage import Store
@@ -14,8 +15,8 @@ from storage import Store
 class AuthManager:
     def __init__(self, store: Store):
         self.store = store
-        # token -> (user ID, expiry time). Sessions live in memory: a restart logs everyone out.
-        self._sessions: dict[str, tuple[str, datetime]] = {}
+        # Sessions are saved in the database (by a hash of the token), so a
+        # server restart does not log anyone out.
 
     def _used_contacts(self) -> set[str]:
         return {user.contact for user in self.store.users.all()}
@@ -48,7 +49,8 @@ class AuthManager:
         user.reset_failed_logins()
         self.store.users.update(user)
         token = new_token()
-        self._sessions[token] = (user.id, now + timedelta(hours=SESSION_HOURS))
+        self.store.sessions.add(Session(user.id, to_iso(now + timedelta(hours=SESSION_HOURS)),
+                                        id=token_id(token), created_at=to_iso(now)))
         return token, user
 
     def list_users(self, actor: User, role: str | None = None) -> list[User]:
@@ -60,14 +62,20 @@ class AuthManager:
         return self.store.users.all()
 
     def logout(self, token: str) -> None:
-        self._sessions.pop(token, None)
+        try:
+            self.store.sessions.delete(token_id(token))
+        except RecordNotFoundError:
+            pass  # already logged out
 
     def user_for_token(self, token: str, now: datetime | None = None) -> User:
-        session = self._sessions.get(token)
-        if session is None:
-            raise AuthenticationError("Please log in")
-        user_id, expires = session
-        if (now or utc_now()) >= expires:
-            self._sessions.pop(token, None)
+        try:
+            session = self.store.sessions.get(token_id(token))
+        except RecordNotFoundError:
+            raise AuthenticationError("Please log in") from None
+        if session.is_expired(now):
+            self.store.sessions.delete(session.id)
             raise AuthenticationError("Session expired, please log in again")
-        return self.store.users.get(user_id)
+        try:
+            return self.store.users.get(session.user_id)
+        except RecordNotFoundError:
+            raise AuthenticationError("This account no longer exists") from None

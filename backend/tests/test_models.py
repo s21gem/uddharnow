@@ -11,7 +11,7 @@ from conftest import LAT, LNG
 def test_report_round_trip(report):
     copy = Report.from_dict(report.to_dict())
     assert copy == report
-    assert copy.history is not report.history          # deep copy, not shared
+    assert copy.history is not report.history  # deep copy, not shared
 
 
 def test_report_starts_submitted_with_history(report):
@@ -68,14 +68,14 @@ def test_incident_timestamps_and_recall():
     incident.change_status("DISPATCHED")
     incident.assigned_unit_id = "UNT-0001"
     assert incident.verified_at and incident.dispatched_at
-    incident.change_status("VERIFIED")                     # recall
+    incident.change_status("VERIFIED")  # recall
     assert incident.assigned_unit_id is None and incident.dispatched_at is None
 
 
 def test_incident_merge_and_centroid():
     incident = Incident("FLOOD", LAT, LNG, report_ids=["REP-0001"])
     incident.add_report("REP-0002")
-    incident.add_report("REP-0002")                       # no duplicates
+    incident.add_report("REP-0002")  # no duplicates
     incident.recompute_centroid([(23.75, 90.39), (23.76, 90.40)])
     assert incident.report_count == 2
     assert incident.centroid_lat == pytest.approx(23.755)
@@ -87,7 +87,7 @@ def test_unit_mission_cycle(unit):
     with pytest.raises(InvalidTransitionError):
         unit.assign("INC-0002")
     with pytest.raises(InvalidTransitionError):
-        unit.set_duty(False)                               # on a mission
+        unit.set_duty(False)  # on a mission
     unit.arrive()
     unit.release()
     assert unit.is_available and unit.current_incident_id is None

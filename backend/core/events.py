@@ -1,8 +1,4 @@
-"""Observer pattern: managers publish events, listeners react.
-
-Managers announce what happened ("incident.updated") without knowing who
-listens. The WebSocket feed, the road manager and the research log subscribe.
-"""
+"""Small publish/subscribe helper so managers don't need to know who is listening."""
 
 import logging
 from collections import defaultdict
@@ -16,7 +12,7 @@ Listener = Callable[[str, dict], None]
 class EventBroker:
     def __init__(self):
         self._listeners: dict[str, list[Listener]] = defaultdict(list)
-        self.history: list[tuple[str, dict]] = []       # recent events, for the console and tests
+        self.history: list[tuple[str, dict]] = []  # recent events, for the console and tests
         self.history_limit = 200
 
     def subscribe(self, topic: str, listener: Listener) -> None:
@@ -35,5 +31,5 @@ class EventBroker:
         for listener in [*self._listeners.get(topic, []), *self._listeners.get("*", [])]:
             try:
                 listener(topic, payload)
-            except Exception:                  # noqa: BLE001 - listeners must not break publishing
+            except Exception:  # noqa: BLE001 - listeners must not break publishing
                 log.exception("listener for %s failed", topic)

@@ -23,9 +23,7 @@ from core.payloads import segment_event
 from core.validators import validate_choice, validate_coords
 from storage import Store
 
-# Called when a report affects a road with no segment yet. Returns a new,
-# unsaved RoadSegment for the road at (lat, lng), or None. The road graph
-# provides this in milestone M3.
+# Makes a RoadSegment for the road at (lat, lng); the road graph provides it.
 SegmentFactory = Callable[[float, float], RoadSegment | None]
 
 
@@ -40,9 +38,6 @@ class RoadManager:
         self.segment_factory = segment_factory
         broker.subscribe("report.verified", self._on_report_verified)
 
-    # ------------------------------------------------------------------
-    # Reading
-    # ------------------------------------------------------------------
     def list_segments(self, status: str | None = None) -> list[RoadSegment]:
         segments = self.store.road_segments.all()
         if status:
@@ -61,6 +56,12 @@ class RoadManager:
         found.sort(key=lambda pair: pair[1])
         return found
 
+    def status_lines(self) -> list[tuple[list, str]]:
+        """(polyline, status) for every road that is not clear. The router matches
+        these lines on both the car and the walking network."""
+        return [(s.polyline, s.effective_status) for s in self.store.road_segments.all()
+                if s.effective_status != "CLEAR"]
+
     def blocked_edges(self) -> dict[str, str]:
         """Graph edge ID -> effective status, for every segment that is not clear."""
         statuses = {}
@@ -71,9 +72,6 @@ class RoadManager:
                     statuses[str(edge_id)] = worse(status, statuses.get(str(edge_id), "CLEAR"))
         return statuses
 
-    # ------------------------------------------------------------------
-    # Dispatcher tools
-    # ------------------------------------------------------------------
     @require_role("DISPATCHER")
     def create_segment(self, actor: User, name: str, polyline: list, edge_ids: list | None = None) -> RoadSegment:
         length = sum(haversine_m(*polyline[i], *polyline[i + 1]) for i in range(len(polyline) - 1))
@@ -105,9 +103,6 @@ class RoadManager:
         self.broker.publish("road.updated", segment_event(segment))
         return segment
 
-    # ------------------------------------------------------------------
-    # Crowd votes
-    # ------------------------------------------------------------------
     @require_role("CITIZEN", "RESPONDER", "DISPATCHER")
     def vote(self, actor: User, segment_id: str, choice: str, now: datetime | None = None) -> RoadSegment:
         """Record "can vehicles pass?" and update the segment when enough people agree."""
@@ -137,9 +132,6 @@ class RoadManager:
         tied = [status for status, n in counts.items() if n == top]
         return max(tied, key=lambda s: ROAD_SEVERITY[s])
 
-    # ------------------------------------------------------------------
-    # Reports and resolved incidents
-    # ------------------------------------------------------------------
     def _on_report_verified(self, topic: str, payload: dict) -> None:
         impact = payload.get("road_impact", "NONE")
         if impact == "NONE":

@@ -1,12 +1,7 @@
 """Live feed over WebSocket.
 
-The hub subscribes to every core event. When a manager publishes one (from a
-worker thread), the hub hands it to the event loop, which pushes it to each
-connected client allowed to see it.
-
-Message format:  {"type": "incident.updated", "data": {...}, "at": "2026-11-18T09:00:00+00:00"}
-Clients may send "ping"; the server answers {"type": "pong"}.
-"""
+Messages look like {"type": "incident.updated", "data": {...}, "at": "..."}.
+A client can send "ping" and gets {"type": "pong"} back."""
 
 import asyncio
 import logging
@@ -19,7 +14,7 @@ from core.models import User, to_iso, utc_now
 
 log = logging.getLogger(__name__)
 
-QUEUE_LIMIT = 500             # a client this far behind starts losing messages
+QUEUE_LIMIT = 500  # a client this far behind starts losing messages
 
 
 class Connection:
@@ -34,7 +29,7 @@ def allowed(user: User | None, topic: str, data: dict) -> bool:
     if user is not None and user.role == "DISPATCHER":
         return True
     if topic.startswith("road.") or topic.startswith("incident."):
-        return True                                   # public alert information
+        return True  # public alert information
     if user is None:
         return False
     if topic.startswith("report."):

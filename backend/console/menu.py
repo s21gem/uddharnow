@@ -1,8 +1,5 @@
-"""The console application: one menu per role over UddharApp.
-
-Every action is a small method. Errors the user can cause (UddharError) are
-caught in one place, printed, and the menu carries on.
-"""
+"""Console menus for each role. Errors are caught in safely(), so a typing
+mistake never ends the program."""
 
 from core.app import UddharApp
 from core.constants import (
@@ -47,9 +44,6 @@ class ConsoleApp:
         self.user: User | None = None
         self.device_id = "console"
 
-    # ==================================================================
-    # Main loop
-    # ==================================================================
     def menu_for_role(self) -> list[tuple[str, callable]]:
         if self.user is None:
             return [("Log in", self.login), ("Register as a citizen", self.register),
@@ -105,9 +99,6 @@ class ConsoleApp:
         except (EOFError, KeyboardInterrupt):
             print("\nCancelled.")
 
-    # ==================================================================
-    # Accounts
-    # ==================================================================
     def login(self) -> None:
         contact = ask("Phone or email", validate_contact)
         password = ask("Password")
@@ -125,9 +116,6 @@ class ConsoleApp:
         self.user = None
         print("Logged out.")
 
-    # ==================================================================
-    # Citizen
-    # ==================================================================
     def _report_form(self, guest: bool) -> None:
         category = ask_choice("Category", CATEGORIES)
         urgency = ask_choice("How urgent", URGENCY_LEVELS)
@@ -194,16 +182,20 @@ class ConsoleApp:
         print("To:")
         lat2, lng2, _ = ask_location()
         mode = ask_choice("Travel mode", TRAVEL_MODES)
-        route = router.safe_route(lat1, lng1, lat2, lng2, mode, self.app.roads.blocked_edges())
-        print(f"Route: {route.distance_m / 1000:.2f} km, about {route.minutes:.0f} min by {mode.lower()}.")
+        route = router.safe_route(lat1, lng1, lat2, lng2, mode, road_lines=self.app.roads.status_lines(),
+                                  alternatives=2)
+        traffic = f" (traffic x{route.traffic_factor})" if route.traffic_factor != 1 else ""
+        print(f"Route: {route.distance_m / 1000:.2f} km, about {route.minutes:.0f} min by {mode.lower()}{traffic}.")
         if route.avoided:
             print(f"Avoids {route.avoided} blocked or slow road section(s); "
                   f"{route.extra_m / 1000:.2f} km longer than the direct way.")
-        print("Via: " + " > ".join(route.street_names[:8]) + (" ..." if len(route.street_names) > 8 else ""))
+        for number, step in enumerate(route.steps, start=1):
+            distance = f" ({step.distance_m / 1000:.1f} km)" if step.distance_m >= 50 else ""
+            print(f"  {number:2}. {step.instruction}{distance}")
+        for number, alt in enumerate(route.alternatives, start=1):
+            print(f"Alternative {number}: {alt.distance_m / 1000:.2f} km, about {alt.minutes:.0f} min "
+                  f"via {', '.join(alt.street_names[:3]) or 'local roads'}")
 
-    # ==================================================================
-    # Responder
-    # ==================================================================
     def my_mission(self) -> None:
         unit, incident, reports = self.app.units.my_mission(self.user)
         print(f"Unit {unit.unit_code} ({unit.unit_type}) - {unit.status}, on duty: {unit.on_duty}")
@@ -232,9 +224,6 @@ class ConsoleApp:
         segment = self.app.roads.reopen(self.user, ask("Road segment ID", str.upper))
         print(f"{segment.name} marked clear.")
 
-    # ==================================================================
-    # Dispatcher: incidents
-    # ==================================================================
     def feed(self) -> None:
         status = ask_choice("Status (Enter for all open)", REPORT_STATUSES, allow_blank=True)
         category = ask_choice("Category (Enter for all)", CATEGORIES, allow_blank=True)
@@ -301,9 +290,6 @@ class ConsoleApp:
                 print(f"    {stage:20} n={stats['count']:3} mean={stats['mean']:7} median={stats['median']:7} "
                       f"p90={stats['p90']:7}")
 
-    # ==================================================================
-    # Dispatcher: units, roads, data
-    # ==================================================================
     def units_menu(self) -> None:
         action = ask_choice("Units", ["List", "Add", "Edit zone/contact", "Delete"])
         if action == "List":

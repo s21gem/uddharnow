@@ -12,7 +12,7 @@ from storage.json_io import backup_path, load_json, save_json
 from conftest import LAT, LNG
 
 
-# ---------------------------------------------------------------- repository
+# repository
 def test_add_assigns_sequential_ids(store, report):
     first = store.reports.add(report)
     second = store.reports.add(Report("FLOOD", "LOW", "Water on the main road here", LAT, LNG))
@@ -81,7 +81,7 @@ def test_failed_transaction_changes_nothing(store, report):
     assert store.reports.count() == 0
 
 
-# ---------------------------------------------------------------- JSON files
+# JSON files
 def test_save_json_keeps_backup(tmp_path):
     path = tmp_path / "a.json"
     save_json(path, [1])
@@ -104,7 +104,7 @@ def test_load_json_falls_back_to_bak(tmp_path):
     assert load_json(path, default=[]) == ["good"]
 
 
-# ---------------------------------------------------------------- seed, backup, restore
+# seed, backup, restore
 def test_seed_loads_and_is_valid(store):
     counts = store.load_seed(SEED_DIR)
     assert counts["reports"] >= 30 and counts["units"] == 12 and counts["users"] == 6
@@ -138,4 +138,4 @@ def test_csv_export_hides_passwords(store, tmp_path):
     path = store.export_table_csv("users", tmp_path / "users.csv")
     text = path.read_text(encoding="utf-8-sig")
     assert "password_hash" not in text and "salt" not in text
-    assert text.count("\n") == 7                      # header + 6 users
+    assert text.count("\n") == 7  # header + 6 users

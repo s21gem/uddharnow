@@ -37,7 +37,7 @@ def fire_report(app, citizen, now=NOW, text="Smoke and fire, people trapped on t
     return app.incidents.submit_report(citizen, "FIRE", "HIGH", text, LAT, LNG, now=now, **kw)
 
 
-# ------------------------------------------------------------------ auth
+# auth
 def test_register_login_and_lockout(world):
     app, boss, citizen, *_ = world
     token, user = app.auth.login("01811000002", "citizen123", NOW)
@@ -62,7 +62,7 @@ def test_only_dispatcher_creates_staff(world):
         app.auth.register("Fake Staff", "01911000009", "staff1234", "RESPONDER", actor=citizen)
 
 
-# ------------------------------------------------------------------ triage
+# triage
 def test_rule_engine_score():
     report = Report("FIRE", "HIGH", "Fire on the third floor, people trapped", LAT, LNG, road_impact="PARTIAL")
     result = RuleTriageEngine().assess(report, duplicate_count=2)
@@ -78,8 +78,8 @@ def test_submit_scores_and_flags_duplicates(world):
     far_later = fire_report(app, citizen, NOW + timedelta(minutes=50))
     assert first.priority_score is not None and first.duplicate_of_hint is None
     assert second.duplicate_of_hint == first.id
-    assert second.priority_score > first.priority_score          # duplicates raise the score
-    assert far_later.duplicate_of_hint is None                   # outside the 30-minute window
+    assert second.priority_score > first.priority_score  # duplicates raise the score
+    assert far_later.duplicate_of_hint is None  # outside the 30-minute window
 
 
 def test_guest_limit(world):
@@ -94,7 +94,7 @@ def test_guest_limit(world):
         app.incidents.submit_report(None, "FLOOD", "LOW", "Water rising on the road here", LAT, LNG)
 
 
-# ------------------------------------------------------------------ lifecycle
+# lifecycle
 def test_full_lifecycle(world):
     app, boss, citizen, responder, fire = world
     report = fire_report(app, citizen)
@@ -103,7 +103,7 @@ def test_full_lifecycle(world):
     incident = app.incidents.verify(boss, report.id, NOW)
 
     ranked = app.incidents.nearest_units(boss, incident.id)
-    assert [u.unit_code for u, _ in ranked] == ["F-01"]          # ambulance cannot fight fire
+    assert [u.unit_code for u, _ in ranked] == ["F-01"]  # ambulance cannot fight fire
     with pytest.raises(ValidationError):
         app.incidents.assign(boss, incident.id, app.store.units.find(unit_code="A-01")[0].id)
 
@@ -172,7 +172,7 @@ def test_nearby_alerts_only_verified(world):
     assert alerts[0][0].id == incident.id and 500 < alerts[0][1] < 600
 
 
-# ------------------------------------------------------------------ units
+# units
 def test_unit_codes_unique_and_busy_units_protected(world):
     app, boss, citizen, _, fire = world
     with pytest.raises(DuplicateIdError):
@@ -185,7 +185,7 @@ def test_unit_codes_unique_and_busy_units_protected(world):
     assert updated.zone == "Tejgaon"
 
 
-# ------------------------------------------------------------------ roads
+# roads
 def test_report_blocks_road_and_auto_reopen(world):
     app, boss, citizen, _, fire = world
     road = app.roads.create_segment(boss, "Kazi Nazrul Islam Avenue",
@@ -197,7 +197,7 @@ def test_report_blocks_road_and_auto_reopen(world):
     assert app.store.incidents.get(incident.id).road_segment_ids == [road.id]
 
     app.incidents.resolve(boss, incident.id, NOW + timedelta(minutes=10))
-    assert app.roads.auto_reopen(NOW + timedelta(minutes=20)) == []          # too soon
+    assert app.roads.auto_reopen(NOW + timedelta(minutes=20)) == []  # too soon
     assert [s.id for s in app.roads.auto_reopen(NOW + timedelta(minutes=45))] == [road.id]
     assert app.store.road_segments.get(road.id).status == "CLEAR"
 
@@ -210,14 +210,14 @@ def test_crowd_votes_need_three_and_cooldown(world):
     with pytest.raises(ValidationError):
         app.roads.vote(citizen, road.id, "blocked", NOW + timedelta(minutes=5))
     app.roads.vote(other, road.id, "partial", NOW)
-    assert app.store.road_segments.get(road.id).status == "CLEAR"          # only two votes
+    assert app.store.road_segments.get(road.id).status == "CLEAR"  # only two votes
     app.roads.vote(responder, road.id, "blocked", NOW)
     assert app.store.road_segments.get(road.id).status == "BLOCKED"
     app.roads.override(boss, road.id, "PARTIAL", NOW)
     assert app.store.road_segments.get(road.id).effective_status == "PARTIAL"
 
 
-# ------------------------------------------------------------------ analysis
+# analysis
 def test_summary_on_seed(app):
     boss = app.store.users.get("USR-0001")
     summary = app.incidents.summary(boss)

@@ -1,8 +1,4 @@
-"""Triage engines decide how urgent a report is (Strategy pattern).
-
-Choose the engine by name, e.g. from the TRIAGE_ENGINE setting. The final
-term registers a model-based engine here; nothing else changes.
-"""
+"""Triage engines (strategy pattern). get_engine() picks one by name."""
 
 from core.triage.base import BaseTriageEngine, TriageResult
 from core.triage.rule_engine import RuleTriageEngine

@@ -21,9 +21,6 @@ class UnitManager:
         self.broker = broker
         self.incidents = incidents
 
-    # ------------------------------------------------------------------
-    # Dispatcher: roster
-    # ------------------------------------------------------------------
     @require_role("DISPATCHER")
     def list_units(self, actor: User, unit_type: str | None = None, status: str | None = None) -> list[ResponseUnit]:
         filters = {}
@@ -71,7 +68,7 @@ class UnitManager:
             data["lat"], data["lng"] = changes.get("lat", unit.lat), changes.get("lng", unit.lng)
         if data["unit_type"] != unit.unit_type and unit.current_incident_id:
             raise InvalidTransitionError("Cannot change the type of a unit that is on a mission")
-        updated = ResponseUnit.from_dict(data)            # re-validates every field
+        updated = ResponseUnit.from_dict(data)  # re-validates every field
         self._check_responder(updated.user_id, unit.id)
         self.store.units.update(updated)
         self.broker.publish("unit.updated", unit_event(updated))
@@ -85,9 +82,6 @@ class UnitManager:
         self.store.units.delete(unit_id)
         self.broker.publish("unit.deleted", {"id": unit_id})
 
-    # ------------------------------------------------------------------
-    # Responder: own unit and mission
-    # ------------------------------------------------------------------
     @require_role("RESPONDER")
     def my_unit(self, actor: User) -> ResponseUnit:
         units = self.store.units.find(user_id=actor.id)

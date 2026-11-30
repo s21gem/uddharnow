@@ -1,9 +1,4 @@
-"""The Repository interface.
-
-Managers talk only to this interface, never to SQLite or files directly.
-The midterm uses ``SqliteRepository``; the final term adds a PostgreSQL
-version that passes the same tests.
-"""
+"""Repository interface. Managers use this, never SQLite directly."""
 
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar

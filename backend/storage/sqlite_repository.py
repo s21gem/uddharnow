@@ -1,13 +1,5 @@
-"""Repository that keeps one entity type in one SQLite table.
-
-Each table has:
-- ``id``          primary key, e.g. REP-0001
-- ``created_at``  for ordering
-- index columns   copied from the object so SQL can filter on them
-- ``data``        the full record as JSON
-
-So filtering is fast, while adding a field to a model needs no table change.
-"""
+"""One SQLite table per entity: id, created_at, a few indexed columns for
+filtering, and the whole record as JSON in `data`."""
 
 import json
 import re
@@ -36,9 +28,6 @@ class SqliteRepository(Repository):
         self.index_columns = tuple(_check_identifier(col) for col in index_columns)
         self._create_table()
 
-    # ------------------------------------------------------------------
-    # Schema
-    # ------------------------------------------------------------------
     def _create_table(self) -> None:
         columns = "".join(f", {col}" for col in self.index_columns)
         self.db.execute(
@@ -61,9 +50,6 @@ class SqliteRepository(Repository):
             for item in self.all():
                 self.update(item)
 
-    # ------------------------------------------------------------------
-    # Conversion between objects and rows
-    # ------------------------------------------------------------------
     def _row_values(self, item: Entity) -> list:
         values = [item.id, item.created_at]
         values += [getattr(item, col) for col in self.index_columns]
@@ -76,9 +62,6 @@ class SqliteRepository(Repository):
         except (json.JSONDecodeError, ValidationError) as exc:
             raise StorageError(f"Record {row['id']} in {self.table} is damaged: {exc}") from exc
 
-    # ------------------------------------------------------------------
-    # IDs
-    # ------------------------------------------------------------------
     def next_id(self) -> str:
         """Next ID in sequence, e.g. REP-0031 after REP-0030."""
         prefix = self.model.PREFIX
@@ -90,9 +73,6 @@ class SqliteRepository(Repository):
                 numbers.add(int(tail))
         return f"{prefix}-{(max(numbers) + 1 if numbers else 1):04d}"
 
-    # ------------------------------------------------------------------
-    # CRUD
-    # ------------------------------------------------------------------
     def add(self, item: Entity) -> Entity:
         placeholders = ", ".join("?" for _ in range(len(self.index_columns) + 3))
         with self.db.transaction():
@@ -127,9 +107,6 @@ class SqliteRepository(Repository):
         rows = self.db.query(f"SELECT * FROM {self.table} ORDER BY created_at, id")
         return [self._from_row(row) for row in rows]
 
-    # ------------------------------------------------------------------
-    # Filtering
-    # ------------------------------------------------------------------
     def _where(self, filters: dict) -> tuple[str, list]:
         """Build a WHERE clause from keyword filters on indexed columns only."""
         allowed = {"id", *self.index_columns}
@@ -142,7 +119,7 @@ class SqliteRepository(Repository):
             elif isinstance(value, (list, tuple, set, frozenset)):
                 values = list(value)
                 if not values:
-                    clauses.append("0")          # 'any of nothing' matches nothing
+                    clauses.append("0")  # 'any of nothing' matches nothing
                 else:
                     clauses.append(f"{col} IN ({', '.join('?' for _ in values)})")
                     params.extend(values)

@@ -53,13 +53,13 @@ def report_form(**changes) -> dict:
 def jpeg_with_exif() -> bytes:
     image = Image.new("RGB", (2000, 1500), "orange")
     exif = Image.Exif()
-    exif[0x010F] = "PhoneMaker"                       # camera make, should be stripped
+    exif[0x010F] = "PhoneMaker"  # camera make, should be stripped
     buffer = io.BytesIO()
     image.save(buffer, "JPEG", exif=exif.tobytes())
     return buffer.getvalue()
 
 
-# ------------------------------------------------------------------ basics
+# basics
 def test_health_and_meta(client):
     health = client.get(f"{API}/health").json()
     assert health["status"] == "ok" and health["road_graph"] is True
@@ -88,7 +88,7 @@ def test_roles_are_enforced(client, citizen):
     assert client.get(f"{API}/feed").status_code == 401
 
 
-# ------------------------------------------------------------------ reports
+# reports
 def test_report_with_photo_strips_metadata(client, citizen):
     response = client.post(f"{API}/reports", data=report_form(), headers=citizen,
                            files={"photo": ("fire.jpg", jpeg_with_exif(), "image/jpeg")})
@@ -118,7 +118,7 @@ def test_guest_report_needs_device_id(client):
     assert ok.status_code == 201 and ok.json()["reporter_id"] is None
 
 
-# ------------------------------------------------------------------ dispatch flow
+# dispatch flow
 def test_dispatch_flow_end_to_end(client, boss, citizen):
     report = client.post(f"{API}/reports", data=report_form(), headers=citizen).json()
     assert report["id"] in [r["id"] for r in client.get(f"{API}/feed", headers=boss).json()]
@@ -153,7 +153,7 @@ def test_blocked_report_changes_route(client, boss, citizen):
     assert before["edge_keys"] == ["4-5", "5-6"]
 
     lat = pos(5)[0]
-    lng = (pos(5)[1] + pos(6)[1]) / 2                 # middle of road 5-6
+    lng = (pos(5)[1] + pos(6)[1]) / 2  # middle of road 5-6
     report = client.post(f"{API}/reports", headers=citizen,
                          data=report_form(category="FLOOD", road_impact="BLOCKED", lat=str(lat), lng=str(lng))).json()
     client.post(f"{API}/reports/{report['id']}/verify", headers=boss)
@@ -175,7 +175,7 @@ def test_csv_export(client, boss):
     assert client.get(f"{API}/analytics/export/units.csv?token=wrong").status_code == 401
 
 
-# ------------------------------------------------------------------ live feed
+# live feed
 def test_live_feed_by_role(client, boss, citizen):
     boss_token = boss["Authorization"].split()[1]
     with client.websocket_connect(f"/ws/feed?token={boss_token}") as dispatcher_ws, \
@@ -200,3 +200,52 @@ def test_live_feed_rejects_bad_token(client):
         with client.websocket_connect("/ws/feed?token=wrong") as ws:
             ws.receive_json()
     assert closed.value.code == 4401
+
+
+def test_place_search_and_reverse(client):
+    found = client.get(f"{API}/places/search", params={"q": "karwan"}).json()
+    assert found[0]["name"] == "Karwan Bazar" and found[0]["kind"] == "area"
+    label = client.get(f"{API}/places/reverse", params={"lat": pos(5)[0], "lng": pos(5)[1]}).json()["label"]
+    assert "Karwan Bazar" in label
+    assert client.get(f"{API}/places/search", params={"q": ""}).status_code == 422
+
+
+def test_route_has_steps_and_alternatives(client):
+    data = client.post(f"{API}/routes/safe", json={
+        "from_lat": pos(1)[0], "from_lng": pos(1)[1], "to_lat": pos(9)[0], "to_lng": pos(9)[1],
+        "mode": "CAR", "alternatives": 2}).json()
+    assert data["steps"][0]["maneuver"] == "depart" and data["steps"][-1]["maneuver"] == "arrive"
+    assert data["alternatives"] and data["alternatives"][0]["polyline"]
+
+
+def test_guest_report_gets_a_place_name(client):
+    form = report_form(area="")
+    report = client.post(f"{API}/reports", data=form, headers={"X-Device-Id": "phone-9"}).json()
+    assert "Karwan Bazar" in report["area"]
+
+
+def test_serves_web_app_next_to_the_api(tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "index.html").write_text("<title>UddharNow</title>")
+    core = UddharApp(tmp_path / "web.db", seed_dir=SEED_DIR, graph=build_graph())
+    app = create_app(core, Settings(load_graph=False, auto_reopen_seconds=3600, web_dir=str(web)))
+    with TestClient(app) as client:
+        assert "UddharNow" in client.get("/").text
+        assert client.get(f"{API}/health").json()["status"] == "ok"   # the API still wins
+    core.close()
+
+
+def test_release_files_are_not_cached(tmp_path):
+    web = tmp_path / "web"
+    (web / "downloads").mkdir(parents=True)
+    (web / "index.html").write_text("<title>UddharNow</title>")
+    (web / "downloads" / "UddharNow.apk").write_bytes(b"apk")
+    (web / "favicon.png").write_bytes(b"png")
+    core = UddharApp(tmp_path / "cache.db", seed_dir=SEED_DIR, graph=build_graph())
+    app = create_app(core, Settings(load_graph=False, auto_reopen_seconds=3600, web_dir=str(web)))
+    with TestClient(app) as client:
+        assert client.get("/").headers["cache-control"] == "no-cache"
+        assert client.get("/downloads/UddharNow.apk").headers["cache-control"] == "no-cache"
+        assert "cache-control" not in client.get("/favicon.png").headers
+    core.close()

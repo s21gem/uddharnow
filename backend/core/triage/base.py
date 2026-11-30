@@ -5,13 +5,12 @@ from core.models import Report
 
 
 class TriageResult(NamedTuple):
-    score: float          # 0-100
-    priority: str         # LOW, MEDIUM, HIGH or CRITICAL
-    reasons: tuple        # short human-readable reasons
+    score: float  # 0-100
+    priority: str  # LOW, MEDIUM, HIGH or CRITICAL
+    reasons: tuple
 
 
 class BaseTriageEngine(ABC):
-    """Interface every triage engine follows."""
 
     name = "base"
 

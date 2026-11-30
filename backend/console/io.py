@@ -1,8 +1,4 @@
-"""Input and output helpers for the console.
-
-``ask`` keeps asking until the answer passes its converter, so a typing
-mistake never crashes the program. Type 'q' at any prompt to cancel.
-"""
+"""Console input helpers. ask() keeps asking until the answer is valid; 'q' cancels."""
 
 from core.exceptions import UddharError
 from core.places import DHAKA_AREAS

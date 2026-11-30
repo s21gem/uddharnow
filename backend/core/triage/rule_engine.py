@@ -1,8 +1,6 @@
-"""Midterm triage: a weighted score from simple, explainable rules.
+"""Rule-based priority score.
 
-score = 0.4 x urgency + 0.3 x keywords + 0.2 x road impact + 0.1 x duplicates
-Each part is 0-100, so the score is 0-100 too.
-"""
+score = 0.4*urgency + 0.3*keywords + 0.2*road impact + 0.1*duplicates (each 0-100)"""
 
 from core.constants import ROAD_IMPACT_POINTS, URGENCY_POINTS
 from core.models import Report, priority_band
@@ -20,7 +18,7 @@ KEYWORDS = {
     "waterlogging": 40, "blocked": 30, "accident": 50, "collision": 50,
 }
 
-DUPLICATE_POINTS_EACH = 25          # each similar nearby report adds 25, up to 100
+DUPLICATE_POINTS_EACH = 25  # each similar nearby report adds 25, up to 100
 
 
 class RuleTriageEngine(BaseTriageEngine):

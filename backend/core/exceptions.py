@@ -1,9 +1,4 @@
-"""Custom exceptions.
-
-Every error the user can cause is an ``UddharError``. The console prints its
-message and returns to the menu; the API turns it into a JSON error with the
-matching HTTP status.
-"""
+"""Our exceptions. Anything the user can cause is an UddharError."""
 
 
 class UddharError(Exception):

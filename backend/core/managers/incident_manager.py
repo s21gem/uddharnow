@@ -36,9 +36,6 @@ class IncidentManager:
         self.triage = triage
         self.broker = broker
 
-    # ==================================================================
-    # Citizen side
-    # ==================================================================
     @profile_stage("submit_report")
     def submit_report(self, actor: User | None, category: str, urgency: str, description: str,
                       lat, lng, road_impact: str = "NONE", area: str = "", photo_path: str | None = None,
@@ -137,9 +134,6 @@ class IncidentManager:
         ranked = rank_by_distance(lat, lng, [(i.centroid_lat, i.centroid_lng) for i in incidents], max_m=radius_m)
         return [(incidents[index], metres) for index, metres in ranked]
 
-    # ==================================================================
-    # Dispatcher side: feed and lifecycle
-    # ==================================================================
     @require_role("DISPATCHER")
     def feed(self, actor: User, status: str | None = None, category: str | None = None,
              keyword: str | None = None, duplicates_only: bool = False) -> list[Report]:
@@ -260,7 +254,7 @@ class IncidentManager:
         if report.incident_id == target.id:
             raise ValidationError("report", f"{report.id} is already part of {target.id}")
         with self.store.db.transaction():
-            if report.incident_id:                       # the report had its own incident
+            if report.incident_id:  # the report had its own incident
                 old = self.store.incidents.get(report.incident_id)
                 if old.report_count > 1:
                     raise ValidationError("report", f"{report.id} belongs to {old.id}, which has other reports")
@@ -283,9 +277,6 @@ class IncidentManager:
         self.broker.publish("incident.updated", incident_event(target))
         return target
 
-    # ==================================================================
-    # Dispatch
-    # ==================================================================
     @require_role("DISPATCHER")
     def nearest_units(self, actor: User, incident_id: str, limit: int = 5) -> list[tuple[ResponseUnit, float]]:
         """Available units of a suitable type, nearest first (straight-line distance)."""
@@ -359,9 +350,6 @@ class IncidentManager:
             self.broker.publish("unit.updated", unit_event(unit))
         return incident
 
-    # ==================================================================
-    # Analysis
-    # ==================================================================
     @require_role("DISPATCHER")
     def summary(self, actor: User) -> dict:
         """Counts, percentages and response-time statistics for the analytics screen."""

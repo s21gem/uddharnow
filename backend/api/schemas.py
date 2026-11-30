@@ -1,9 +1,5 @@
-"""Shapes of JSON request bodies.
-
-These only check the JSON shape (types, required keys). The real rules
-(lengths, Dhaka bounds, legal statuses) stay in the core validators, so the
-console and the API reject exactly the same input.
-"""
+"""Request bodies. Pydantic only checks types here; the real rules are in
+core/validators.py so the console and the API reject the same input."""
 
 from pydantic import BaseModel, Field
 
@@ -81,3 +77,5 @@ class RouteIn(BaseModel):
     to_lat: float
     to_lng: float
     mode: str = "CAR"
+    alternatives: int = Field(2, ge=0, le=3, description="How many other routes to suggest")
+    depart_at: str | None = Field(None, description="ISO time; traffic estimate uses its Dhaka hour")

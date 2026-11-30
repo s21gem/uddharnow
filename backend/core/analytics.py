@@ -1,9 +1,4 @@
-"""Numerical analysis with NumPy.
-
-NumPy works on whole arrays at once, so the distance from one incident to
-every unit, or the statistics of hundreds of response times, is a single
-vectorised calculation instead of a Python loop.
-"""
+"""NumPy calculations: distances to many points at once and response-time statistics."""
 
 import numpy as np
 

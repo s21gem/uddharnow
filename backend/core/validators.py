@@ -1,8 +1,4 @@
-"""Input validation as small pure functions.
-
-Each function returns the cleaned value or raises ``ValidationError`` with the
-field name, so the console and the API can show the same clear message.
-"""
+"""Input checks. Each function returns the cleaned value or raises ValidationError."""
 
 import re
 

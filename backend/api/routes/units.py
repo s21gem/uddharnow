@@ -9,7 +9,7 @@ from core.models import User
 router = APIRouter(prefix="/units", tags=["units"])
 
 
-# ---- responder: own unit (declared before /{unit_id}) ----------------------
+# responder: own unit (declared before /{unit_id})
 @router.get("/me", summary="Responder's own unit")
 def my_unit(user: User = Depends(current_user), core: UddharApp = Depends(get_core)):
     return unit_out(core.units.my_unit(user))
@@ -43,7 +43,7 @@ def move(body: LocationIn, user: User = Depends(current_user), core: UddharApp =
     return unit_out(core.units.move(user, body.lat, body.lng))
 
 
-# ---- dispatcher: roster ------------------------------------------------------
+# dispatcher: roster
 @router.get("")
 def list_units(unit_type: str | None = None, status: str | None = None,
                user: User = Depends(current_user), core: UddharApp = Depends(get_core)):

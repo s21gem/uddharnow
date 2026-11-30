@@ -11,6 +11,7 @@ backend/data/backups/
 backend/data/exports/
 backend/data/uploads/
 backend/data/graph/
+backend/data/tiles/
 backend/data/metrics.csv
 
 # Secrets
@@ -28,3 +29,12 @@ backend/cache/
 
 # Deployment secrets
 deploy/.env
+
+# Faculty submission bundle (built separately)
+submission/
+email_draft/
+release/
+
+# Archives and build outputs
+*.zip
+*.apk

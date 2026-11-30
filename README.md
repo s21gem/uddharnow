@@ -60,9 +60,19 @@ py -3 -m venv .venv-tools
 .venv-tools\Scripts\python tools\extract_dhaka_graph.py
 ```
 
-Result on 2026-11-18: 45,106 junctions and 112,446 road edges (3.7 MB).
-City-wide routes take 7-520 ms on this laptop. Map data (c) OpenStreetMap
-contributors, ODbL.
+It downloads three files into `data/graph/`:
+
+| File | Contents (2026-11-21) | Used for |
+| --- | --- | --- |
+| `dhaka_drive.json.gz` | 45,106 junctions, 112,446 road edges | Car and bus routes |
+| `dhaka_all.json.gz` | 52,790 junctions, 132,239 edges incl. lanes and footpaths | Walking and rickshaw routes |
+| `dhaka_places.json.gz` | 1,600 named places (areas, hospitals, fire stations, stations) | Place search |
+
+City-wide routes with two alternatives and directions take about 40-250 ms on
+this laptop. Map data (c) OpenStreetMap contributors, ODbL.
+
+Map tiles are fetched through the API (`/tiles/...`) and cached in
+`data/tiles/`, so any area viewed once also works offline at the defense.
 
 ## Flutter
 
@@ -93,6 +103,12 @@ the laptop and enter its hotspot address, e.g. `http://192.168.0.105:8000`.
 - [x] M3 Dhaka road graph and A* routing (road segments created from the graph)
 - [x] M4 FastAPI (44 paths), WebSocket live feed, photo upload with metadata stripping
 - [x] M5 Flutter app screens for all roles (web checked in the browser; Android not yet built)
+- [x] Routing upgrade: snaps to the nearest road, separate walk/rickshaw network, closed
+  roads matched by shape on every network, 2 alternative routes, turn-by-turn directions,
+  Dhaka rush-hour estimate, offline place search and street names, sessions that survive
+  a restart, cached map tiles
+- [x] App redesign: own design system (Bricolage Grotesque / Hind Siliguri / IBM Plex Mono,
+  Phosphor icons, flag-green and rescue-red signals), motion that respects reduce-motion
 - [x] M6 replay simulator, Docker + Caddy deployment, report, demo script, viva guide
   (Docker stack written but not yet run: Docker Desktop's engine did not start on this machine)
 

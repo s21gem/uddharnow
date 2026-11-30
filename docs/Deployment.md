@@ -60,9 +60,14 @@ Tested layout: Ubuntu 24.04, 2 vCPU, 2 GB RAM is plenty for the midterm.
    ```
 3. **Docker:** install Docker Engine and the compose plugin from docs.docker.com for Ubuntu.
 4. **Code:** `git clone <repo> /opt/uddharnow` (or copy it with `scp`).
-5. **Files not in Git** - copy from the laptop:
+5. **Files not in Git** - copy from the laptop. For a public server, build the web app without the
+   one-tap demo login buttons first:
    ```bash
-   scp backend/data/graph/dhaka_drive.json.gz user@vps:/opt/uddharnow/backend/data/graph/
+   G:\SDKs\flutter\bin\flutter build web --release --dart-define=DEMO_LOGINS=false
+   ```
+   Then copy:
+   ```bash
+   scp backend/data/graph/*.json.gz user@vps:/opt/uddharnow/backend/data/graph/
    scp -r app/build/web user@vps:/opt/uddharnow/app/build/
    ```
 6. **Domain:** `cp deploy/.env.example deploy/.env` and set `UDDHARNOW_DOMAIN=uddharnow.example.com`.
@@ -82,6 +87,29 @@ Tested layout: Ubuntu 24.04, 2 vCPU, 2 GB RAM is plenty for the midterm.
 Before going public, set `UDDHARNOW_CORS_ORIGINS` in `docker-compose.yml` to your domain instead of `*`.
 
 ---
+
+## D. VPS without Docker (PM2 + Cloudflare Tunnel) - live at app.aiubrndc.org
+
+Used when the server user has no Docker access. The API serves the web build itself.
+
+| Item | Where |
+| --- | --- |
+| Code | `/data/uddharnow/app/backend` |
+| Python venv | `/data/uddharnow/venv` (`pip install -r requirements-mid.txt`) |
+| Data (database, uploads, tiles, backups, `graph/*.json.gz`) | `/data/uddharnow/data` |
+| Web build | `/data/uddharnow/web` (built with `--dart-define=DEMO_LOGINS=false`) |
+| Process | PM2 app `uddharnow` from `/data/uddharnow/ecosystem.config.js`, on `127.0.0.1:4100` |
+| Public route | Cloudflare tunnel public hostname `app.aiubrndc.org` -> `http://localhost:4100` |
+
+Environment set in the PM2 file: `UDDHARNOW_DATA_DIR`, `UDDHARNOW_HOST=127.0.0.1`,
+`UDDHARNOW_PORT=4100`, `UDDHARNOW_WEB_DIR`, `UDDHARNOW_CORS_ORIGINS=["https://app.aiubrndc.org"]`.
+
+Update: copy the new `backend/` files (and `build/web` if the app changed), then
+`pm2 restart uddharnow`. Logs: `pm2 logs uddharnow`.
+
+Android APK: built on the VPS in `/data/buildtools` (`bash build.sh`; Java 17, Android SDK,
+Flutter 3.50) and served at `https://app.aiubrndc.org/downloads/UddharNow.apk` from
+`/data/uddharnow/web/downloads/`. Keep that folder when replacing the web build.
 
 ## Android app
 
@@ -106,7 +134,7 @@ cd backend
 | --- | --- |
 | App says "Cannot reach the server" | Check the address in Settings; open `/api/v1/health` from the phone's browser; allow Python through the Windows firewall |
 | "Live" dot stays grey | Same as above for port 8000; on the VPS check that Caddy forwards `/ws/*` |
-| Map background is blank | Map tiles come from OpenStreetMap and need internet; give the hotspot mobile data |
+| Map background is blank | Tiles come through the API and are cached in `backend/data/tiles/`. Areas viewed once work offline; before the defense, open the demo areas once with internet |
 | Safe route returns 503 | The road graph file is missing from `data/graph/` |
 | A phone or browser still shows the old app after an update | Browsers cache the web build: hard-refresh (Ctrl+Shift+R) or clear the site data on the phone |
 | Want the clean demo data back | Console: Data tools > Reload seed data. Docker: `down -v` then `up` |

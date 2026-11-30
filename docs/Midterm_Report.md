@@ -155,15 +155,13 @@ The console catches every `UddharError` in one place (`ConsoleApp.safely`), prin
 
 | Screen | File |
 | --- | --- |
-| Citizen home: live alerts and road status (phone) | `docs/screenshots/01-citizen-home-mobile.jpg` |
-| Login with emergency report without login | `docs/screenshots/02-login.jpg` |
-| Report form (phone) | `docs/screenshots/03-report-form.jpg` |
-| Report timeline with triage reasons | `docs/screenshots/04-report-timeline.jpg` |
-| Responder mission | `docs/screenshots/08-responder-mission.jpg` |
-| Dispatcher command center | `docs/screenshots/05-command-center.jpg` |
-| Incident drawer with nearest units | `docs/screenshots/06-incident-drawer.jpg` |
-| After dispatch | `docs/screenshots/07-unit-dispatched.jpg` |
-| Analytics | `docs/screenshots/09-analytics.jpg` |
+| Login with one-tap demo accounts and report without login | `docs/screenshots/01-login.jpg` |
+| Citizen map: live alerts, closed and slow roads, road vote | `docs/screenshots/02-citizen-map.jpg` |
+| Safe route with alternatives and directions | `docs/screenshots/03-safe-route.jpg` |
+| Report form | `docs/screenshots/04-report-form.jpg` |
+| Dispatcher command center with incident drawer and nearest units | `docs/screenshots/05-command-center.jpg` |
+| Responder mission with route | `docs/screenshots/06-responder-mission.jpg` |
+| Analytics | `docs/screenshots/07-analytics.jpg` |
 | Console session | `docs/screenshots/console-transcript.txt` |
 
 **Sample console session** (typed input in brackets):

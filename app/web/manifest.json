@@ -3,9 +3,9 @@
     "short_name": "UddharNow",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "UddharNow - Report Fast. Rescue Faster. Travel Safer.",
+    "background_color": "#F2F5F4",
+    "theme_color": "#E5383B",
+    "description": "Smart incident reporting, passable road navigation and emergency dispatch for Dhaka.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

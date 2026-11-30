@@ -10,21 +10,21 @@ String label(String? code) {
 }
 
 IconData categoryIcon(String? category) => switch (category) {
-      'FIRE' => Icons.local_fire_department,
-      'FLOOD' => Icons.water,
-      'ACCIDENT' => Icons.car_crash,
-      'MEDICAL' => Icons.medical_services,
-      'COLLAPSE' => Icons.domain_disabled,
-      'ROADBLOCK' => Icons.block,
-      _ => Icons.warning_amber,
-    };
+  'FIRE' => Icons.local_fire_department,
+  'FLOOD' => Icons.water,
+  'ACCIDENT' => Icons.car_crash,
+  'MEDICAL' => Icons.medical_services,
+  'COLLAPSE' => Icons.domain_disabled,
+  'ROADBLOCK' => Icons.block,
+  _ => Icons.warning_amber,
+};
 
 IconData modeIcon(String mode) => switch (mode) {
-      'WALK' => Icons.directions_walk,
-      'RICKSHAW_BIKE' => Icons.pedal_bike,
-      'BUS' => Icons.directions_bus,
-      _ => Icons.directions_car,
-    };
+  'WALK' => Icons.directions_walk,
+  'RICKSHAW_BIKE' => Icons.pedal_bike,
+  'BUS' => Icons.directions_bus,
+  _ => Icons.directions_car,
+};
 
 String ago(DateTime? time) {
   if (time == null) return '';

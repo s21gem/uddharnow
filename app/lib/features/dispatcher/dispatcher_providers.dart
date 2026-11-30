@@ -33,12 +33,15 @@ final feedProvider = FutureProvider.autoDispose<List<Report>>((ref) {
 final openIncidentsProvider = FutureProvider.autoDispose<List<Incident>>((ref) => ref.watch(apiProvider).incidents());
 final unitsProvider = FutureProvider.autoDispose<List<Unit>>((ref) => ref.watch(apiProvider).units());
 final kpisProvider = FutureProvider.autoDispose<Map<String, dynamic>>(
-    (ref) async => Map<String, dynamic>.from((await ref.watch(apiProvider).summary())['kpis'] as Map));
+  (ref) async => Map<String, dynamic>.from((await ref.watch(apiProvider).summary())['kpis'] as Map),
+);
 final summaryProvider = FutureProvider.autoDispose<Map<String, dynamic>>((ref) => ref.watch(apiProvider).summary());
-final incidentDetailProvider =
-    FutureProvider.autoDispose.family<Incident, String>((ref, id) => ref.watch(apiProvider).incident(id));
-final nearestUnitsProvider =
-    FutureProvider.autoDispose.family<List<(Unit, double)>, String>((ref, id) => ref.watch(apiProvider).nearestUnits(id));
+final incidentDetailProvider = FutureProvider.autoDispose.family<Incident, String>(
+  (ref, id) => ref.watch(apiProvider).incident(id),
+);
+final nearestUnitsProvider = FutureProvider.autoDispose.family<List<(Unit, double)>, String>(
+  (ref, id) => ref.watch(apiProvider).nearestUnits(id),
+);
 
 /// What the dispatcher has selected: a report (and its incident, if any).
 class Selection {

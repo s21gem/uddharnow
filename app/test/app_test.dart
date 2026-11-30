@@ -54,6 +54,7 @@ void main() {
 
   testWidgets('priority badge shows a text label, not colour alone', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: Scaffold(body: PriorityBadge('CRITICAL'))));
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Critical'), findsOneWidget);
   });
 
@@ -64,8 +65,11 @@ void main() {
       overrides: [prefsProvider.overrideWithValue(prefs)],
       child: const MaterialApp(home: LoginScreen()),
     ));
-    expect(find.text('Report emergency without login'), findsOneWidget);
-    expect(find.text('Create a citizen account'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2)); // let the entrance animations finish
+    expect(find.text('Report emergency'), findsOneWidget);
+    expect(find.text('New here? Create a citizen account'), findsOneWidget);
+    expect(find.text('DEMO ACCOUNTS - TAP TO LOG IN'), findsOneWidget);
+    expect(find.text('Dispatcher'), findsOneWidget);
   });
 
   test('server address is cleaned before saving', () async {

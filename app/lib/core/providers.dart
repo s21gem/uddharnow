@@ -13,9 +13,6 @@ import 'live_feed.dart';
 /// Set in main() with the loaded SharedPreferences.
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('override in main'));
 
-// ---------------------------------------------------------------------------
-// Server address (editable in Settings, needed for phones on the hotspot)
-// ---------------------------------------------------------------------------
 String defaultServerUrl() {
   if (kIsWeb) {
     final base = Uri.base;
@@ -24,14 +21,23 @@ String defaultServerUrl() {
     final defaultPort = base.port == 80 || base.port == 443;
     return defaultPort ? base.origin : '${base.scheme}://${base.host}:8000';
   }
-  return 'http://10.0.2.2:8000'; // Android emulator -> this computer
+  // Phone builds: set with --dart-define=SERVER_URL=https://app.aiubrndc.org.
+  // Without it, the Android emulator reaches this computer at 10.0.2.2.
+  return _serverUrlDefine.isNotEmpty ? _serverUrlDefine : 'http://10.0.2.2:8000';
 }
+
+const _serverUrlDefine = String.fromEnvironment('SERVER_URL');
+
+/// The live web app and phone builds made with SERVER_URL always use one
+/// server, so Settings does not offer to change it there.
+bool serverAddressIsFixed() => _serverUrlDefine.isNotEmpty || (kIsWeb && (Uri.base.port == 80 || Uri.base.port == 443));
 
 class ServerUrlNotifier extends Notifier<String> {
   static const key = 'server_url';
 
   @override
-  String build() => ref.read(prefsProvider).getString(key) ?? defaultServerUrl();
+  String build() =>
+      serverAddressIsFixed() ? defaultServerUrl() : ref.read(prefsProvider).getString(key) ?? defaultServerUrl();
 
   Future<void> set(String url) async {
     var clean = url.trim();
@@ -58,9 +64,6 @@ final deviceIdProvider = Provider<String>((ref) {
   return id;
 });
 
-// ---------------------------------------------------------------------------
-// Session
-// ---------------------------------------------------------------------------
 class Session {
   final String token;
   final User user;
@@ -143,11 +146,9 @@ class SessionNotifier extends Notifier<Session?> {
 
 final sessionProvider = NotifierProvider<SessionNotifier, Session?>(SessionNotifier.new);
 
-// ---------------------------------------------------------------------------
-// API, live feed, reference data
-// ---------------------------------------------------------------------------
 final apiProvider = Provider<ApiClient>(
-    (ref) => ApiClient(ref.watch(serverUrlProvider), ref.watch(sessionProvider.select((s) => s?.token))));
+  (ref) => ApiClient(ref.watch(serverUrlProvider), ref.watch(sessionProvider.select((s) => s?.token))),
+);
 
 final liveFeedProvider = Provider<LiveFeed>((ref) {
   final base = Uri.parse(ref.watch(serverUrlProvider));

@@ -6,10 +6,8 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../models/models.dart';
 
-/// Keeps one WebSocket open to /ws/feed and reconnects with back-off.
-///
-/// After every reconnect it emits a synthetic `reconnected` event, so screens
-/// re-fetch what they may have missed while offline.
+/// WebSocket to /ws/feed that reconnects with back-off. After a reconnect it
+/// sends a `reconnected` event so screens reload what they missed.
 class LiveFeed {
   final Uri uri;
   final _events = StreamController<LiveEvent>.broadcast();
@@ -41,7 +39,7 @@ class LiveFeed {
       _channel = channel;
       _attempt = 0;
       connected.value = true;
-      // Also after a failed first attempt: data fetched meanwhile may have failed too.
+      // also after a failed first try, since loads in between may have failed
       if (_everConnected || _hadFailure) _events.add(const LiveEvent('reconnected', {}));
       _everConnected = true;
       _hadFailure = false;
@@ -60,7 +58,7 @@ class LiveFeed {
       if (type == 'pong' || type == 'hello') return;
       _events.add(LiveEvent(type, Map<String, dynamic>.from(json['data'] as Map? ?? const {})));
     } catch (_) {
-      // Ignore malformed messages rather than break the feed.
+      // skip bad messages
     }
   }
 
